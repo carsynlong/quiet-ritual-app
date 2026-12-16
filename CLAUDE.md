@@ -5,7 +5,8 @@ Quiet Ritual is a luxury, discreet birth control sleeve. It hides the pill pack 
 
 ## Repo layout
 - `index.html`: the public brand page (live at https://carsynlong.github.io/quiet-ritual-app/ from `main`). An oxblood hero with a CSS-drawn sleeve, then the sleeve, the app (with the clickable phone mockup), every method, privacy, and footer sections. Page styles use a `qr-` prefix so they never clash with the phone mockup's own styles. Keep it at the root so GitHub Pages can publish it.
-- `docs/`: the concept brief and the sleeve spec sheet (Word files).
+- `sleeve.html`: "Design your sleeve", a step-by-step product configurator with a 3D view you can drag, open and spin 360°. Steps: pack fit (Classic, Slim, Extended, round Compact), leather (fluted, smooth, quilted, croc-embossed, pebbled, cross-grain, woven), colour (8 colourways), hardware metal, monogram (foil, deboss or none, up to 3 initials), lining, then a review. The design is saved in the link (URL hash), so it can be shared. Linked from the brand page's menu, hero and sleeve section. Drawn entirely in CSS, no images.
+- `docs/`: the concept brief and the sleeve spec sheet (Word files), plus `pill-pack-formats.md`: research on pill pack regimens, shapes and sizes, and the four sleeve fits (sizes approximate until real packs are measured).
 - `app/`: the real phone app, React Native with Expo. Colors and fonts live in `app/src/theme.js`.
   - `app/src/screens/TodayScreen.js` is a shell: header, then one Today view per method the user chose (saved under `quiet-ritual/methods`, default pill).
   - `app/src/methods/`: one folder per method. `catalog.mjs` lists every method; `index.js` maps each to its Today view. Methods without a view show a "coming soon" card. Add a method by adding a folder and one line in `index.js`.
@@ -74,7 +75,8 @@ The sleeve is the hero product, sold to pill users. The app is open to anyone ma
 - Not built yet: onboarding (method picker), the other method views, and the other tabs.
 
 ## Next steps
-1. Publish the mockup with GitHub Pages (README has the clicks; live link https://carsynlong.github.io/quiet-ritual-app/).
+1. GitHub Pages is on and publishes `main` (live link https://carsynlong.github.io/quiet-ritual-app/; configurator at `/sleeve.html`). Changes appear on the live site once they are merged into `main`.
 2. Test reminders on a real phone, then build onboarding (method picker writing `quiet-ritual/methods`).
 3. Have a clinician review the missed-pill guidance before it ships in the app.
 4. Keep improving the mockup with more screens.
+5. Measure real pill packs (several brands of each type) to confirm the four sleeve fits before any production quote. The plan is in `docs/pill-pack-formats.md`.

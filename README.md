@@ -11,9 +11,12 @@ An interactive concept mockup of the Quiet Ritual companion app: a luxe, discree
 - **Learn** — short, clinician-reviewed clips.
 - **Me** — your sleeve, discreet mode, Face ID lock, on-device data.
 
+## Design your sleeve
+`sleeve.html` is a step-by-step configurator: pick the fit for your pack, the leather, colour, metal, monogram and lining, then turn the sleeve around, open it, or spin it 360°. Every design has its own shareable link. The research behind the four fits is in `docs/pill-pack-formats.md`.
+
 ## View it
 Open `index.html` in any browser, or see it live at
-**https://carsynlong.github.io/quiet-ritual-app/** once GitHub Pages is on.
+**https://carsynlong.github.io/quiet-ritual-app/** (configurator: **https://carsynlong.github.io/quiet-ritual-app/sleeve.html**).
 
 ### Turn on GitHub Pages (one time, free for public repos)
 1. Open https://github.com/carsynlong/quiet-ritual-app/settings/pages
