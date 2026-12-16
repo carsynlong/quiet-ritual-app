@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quiet Ritual — App Mockup</title>
+<title>Quiet Ritual — Disguised to everyone but you</title>
+<meta name="description" content="Quiet Ritual is a luxury, discreet birth control sleeve with a hidden tracker slot and a private companion app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{--ox:#5E1F35;--gold:#C9A86A;--goldtext:#9A7B33;--rose:#DCB7B0;--ivory:#F4ECDD;--ink:#1E1B1C;--card:#FFFBF5;--line:#E4D9C7;--muted:#8A7B6B;--pink:#E3A9BC;--pinkedge:#D98BA6;--empty:#E8DCC9}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -69,15 +70,200 @@
   nav button.on{color:var(--ox)}
   nav svg{width:21px;height:21px}
   .note{max-width:520px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;margin-top:26px}
+  /* ---------- Brand page around the phone ---------- */
+  html{scroll-behavior:smooth}
+  body.qr-page{display:block;padding:0;background:var(--ivory);-webkit-font-smoothing:antialiased}
+  .qr-wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+  .qr-eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:11px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:var(--goldtext)}
+  .qr-eyebrow::before{content:'';width:34px;height:1px;background:currentColor;opacity:.7}
+  .qr-h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1.06;color:var(--ox);margin-top:18px}
+  .qr-h2 em{font-style:italic;color:var(--goldtext);font-weight:400}
+  .qr-lede{font-weight:300;font-size:17px;line-height:1.8;color:#5E5047;max-width:500px;margin-top:20px}
+
+  /* Top bar */
+  .qr-bar{position:absolute;top:0;left:0;right:0;z-index:5}
+  .qr-bar .qr-wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
+  .qr-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .qr-mono{width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,168,106,.55);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;letter-spacing:.1em;color:var(--gold)}
+  .qr-logo span:last-child{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.1em;color:#F1E3D0}
+  .qr-links a{color:#E2CDBE;font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;margin-left:34px;transition:color .3s}
+  .qr-links a:hover{color:var(--gold)}
+
+  /* Hero */
+  .qr-hero{position:relative;overflow:hidden;color:var(--ivory);padding:150px 0 120px;
+    background:radial-gradient(90% 80% at 78% 38%,#7A2A44 0%,#5E1F35 42%,#3A1020 100%)}
+  .qr-hero::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 22px)}
+  .qr-hero .qr-wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+  .qr-hero .qr-eyebrow{color:var(--gold)}
+  .qr-hero h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(48px,6.6vw,88px);line-height:1;letter-spacing:-.005em;color:#F6EBDD;margin-top:26px}
+  .qr-hero h1 em{display:block;font-style:italic;font-weight:400;color:var(--gold)}
+  .qr-hero .qr-lede{color:#E2CDBE}
+  .qr-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+  .qr-cta{display:inline-flex;align-items:center;padding:16px 30px;border-radius:999px;border:1px solid var(--gold);color:#F6EBDD;text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;transition:background .35s,color .35s}
+  .qr-cta:hover{background:var(--gold);color:var(--ox)}
+  .qr-cta.solid{background:var(--gold);color:var(--ox)}
+  .qr-cta.solid:hover{background:#DDBF85}
+
+  /* Sleeve illustration */
+  .qr-stage{position:relative;height:460px;display:grid;place-items:center}
+  .qr-halo{position:absolute;width:470px;height:470px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.24) 0%,rgba(201,168,106,0) 64%)}
+  .qr-object{position:relative;width:340px;height:216px;transform:rotate(-6deg)}
+  .qr-blister{position:absolute;left:24px;right:24px;top:-8px;height:170px;border-radius:12px;padding:16px 18px;
+    background:linear-gradient(160deg,#FBF7F0,#E9DFCF);box-shadow:0 10px 26px rgba(0,0,0,.25);
+    display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-content:start;animation:qr-peek 7s ease-in-out infinite}
+  .qr-blister i{aspect-ratio:1;border-radius:50%;background:var(--pink);border:1px solid var(--pinkedge);box-shadow:inset 0 -2px 3px rgba(0,0,0,.08),0 1px 1px rgba(255,255,255,.6)}
+  .qr-blister i.w{background:#FBF7F0;border-color:var(--line)}
+  @keyframes qr-peek{0%,18%{transform:translateY(40px)}42%,70%{transform:translateY(-78px)}92%,100%{transform:translateY(40px)}}
+  .qr-sleeve{position:absolute;inset:0;border-radius:20px;overflow:hidden;
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,rgba(255,255,255,.035) 2px 4px,transparent 4px 16px),linear-gradient(150deg,#7A2A44,#4A1728 70%);
+    box-shadow:0 46px 80px rgba(15,3,8,.55),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.3)}
+  .qr-sleeve::before{content:'';position:absolute;inset:9px;border-radius:14px;border:1px dashed rgba(201,168,106,.35)}
+  .qr-flap{position:absolute;top:0;left:0;right:0;height:74px;background:linear-gradient(180deg,#5A1B30,#4E1729);border-bottom:1px solid rgba(201,168,106,.55);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+  .qr-snap{position:absolute;top:63px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F3DDA8,#C9A86A 45%,#8D6E33);box-shadow:0 2px 5px rgba(0,0,0,.4)}
+  .qr-foil{position:absolute;right:26px;bottom:20px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;letter-spacing:.14em;
+    background:linear-gradient(100deg,#9C7B3C,#F1D9A0 40%,#C9A86A 60%,#8D6E33);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .qr-call{position:absolute;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#E2CDBE;display:flex;align-items:center;gap:12px;white-space:nowrap}
+  .qr-call::before{content:'';width:46px;height:1px;background:var(--gold)}
+  .qr-call.c1{top:0;right:0}
+  .qr-call.c2{bottom:34px;left:0;flex-direction:row-reverse}
+  .qr-call.c2::before{width:46px}
+
+  /* Words strip */
+  .qr-strip{border-bottom:1px solid var(--line);background:var(--card)}
+  .qr-strip .qr-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 44px;padding-top:26px;padding-bottom:26px}
+  .qr-strip span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--ox)}
+  .qr-strip b{font-weight:400;color:var(--gold);font-style:normal;font-size:22px;font-family:'Cormorant Garamond',serif}
+
+  /* Sections */
+  .qr-sec{padding:120px 0}
+  .qr-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line)}
+  .qr-feat{padding:36px 34px 0 0}
+  .qr-feat + .qr-feat{padding-left:34px;border-left:1px solid var(--line)}
+  .qr-num{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.2em;color:var(--goldtext)}
+  .qr-feat h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;color:var(--ox);margin-top:14px}
+  .qr-feat p{font-weight:300;font-size:15px;line-height:1.8;color:#5E5047;margin-top:10px}
+
+  .qr-app{background:linear-gradient(180deg,#EFE6D6,#F4ECDD)}
+  .qr-app .qr-wrap{display:grid;grid-template-columns:1fr auto;gap:80px;align-items:center}
+  .qr-list{list-style:none;margin-top:38px}
+  .qr-list li{display:grid;grid-template-columns:40px 1fr;padding:18px 0;border-top:1px solid var(--line)}
+  .qr-list li:last-child{border-bottom:1px solid var(--line)}
+  .qr-list .k{font-family:'Cormorant Garamond',serif;color:var(--goldtext);font-size:15px;padding-top:2px}
+  .qr-list strong{display:block;font-weight:500;font-size:15px;color:var(--ox)}
+  .qr-list small{display:block;font-weight:300;font-size:14px;line-height:1.7;color:#6F6154;margin-top:3px}
+  .qr-phonecol{display:flex;flex-direction:column;align-items:center}
+  .qr-phonecol .phone{box-shadow:0 50px 90px rgba(62,18,34,.28),0 0 0 1px rgba(0,0,0,.04)}
+  .qr-try{margin-top:22px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--goldtext)}
+
+  .qr-dark{background:#3A1020;color:#E9D7C0;position:relative;overflow:hidden}
+  .qr-dark .qr-h2{color:#F6EBDD}
+  .qr-dark .qr-h2 em{color:var(--gold)}
+  .qr-dark .qr-lede{color:#D8C2B2}
+  .qr-dark .qr-eyebrow{color:var(--gold)}
+  .qr-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+  .qr-chips span{padding:12px 22px;border:1px solid rgba(201,168,106,.4);border-radius:999px;font-size:13px;letter-spacing:.08em;color:#F1E3D0}
+  .qr-chips span.hero-chip{background:var(--gold);color:var(--ox);border-color:var(--gold)}
+
+  .qr-privacy{text-align:center}
+  .qr-privacy .qr-h2{font-size:clamp(48px,7vw,92px);font-style:italic;font-weight:400}
+  .qr-privacy .qr-lede{margin:22px auto 0}
+  .qr-promises{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;text-align:left}
+  .qr-promise{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+  .qr-promise svg{width:26px;height:26px;color:var(--goldtext)}
+  .qr-promise h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:25px;color:var(--ox);margin-top:16px}
+  .qr-promise p{font-weight:300;font-size:14px;line-height:1.75;color:#5E5047;margin-top:8px}
+
+  .qr-foot{background:var(--ox);color:#E2CDBE;padding:80px 0 46px;text-align:center}
+  .qr-foot .qr-mono{margin:0 auto;width:58px;height:58px;font-size:20px}
+  .qr-foot h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-style:italic;font-size:clamp(30px,4vw,44px);color:#F6EBDD;margin-top:26px}
+  .qr-foot p{font-size:12px;letter-spacing:.06em;color:#BFA393;margin-top:44px;line-height:1.8}
+
+  /* Gentle reveal on scroll */
+  .qr-reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+  .qr-reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.qr-reveal{opacity:1;transform:none;transition:none}.qr-blister{animation:none;transform:translateY(-60px)}html{scroll-behavior:auto}}
+
+  @media (max-width:900px){
+    .qr-links{display:none}
+    .qr-hero{padding:120px 0 70px}
+    .qr-hero .qr-wrap,.qr-app .qr-wrap{grid-template-columns:1fr;gap:30px}
+    .qr-stage{height:380px}
+    .qr-call{display:none}
+    .qr-feats,.qr-promises{grid-template-columns:1fr}
+    .qr-feat,.qr-feat + .qr-feat{padding:30px 0;border-left:none;border-bottom:1px solid var(--line)}
+    .qr-sec{padding:84px 0}
+    .qr-strip b{display:none}
+  }
+  @media (max-width:420px){.qr-object{transform:rotate(-6deg) scale(.84)}.phone{width:100%;max-width:340px}}
 </style>
 </head>
-<body>
+<body class="qr-page">
 
-<div class="brand">
-  <h1>Quiet Ritual</h1>
-  <p>Disguised to everyone but you</p>
-</div>
+<header class="qr-bar">
+  <div class="qr-wrap">
+    <a class="qr-logo" href="#top"><span class="qr-mono">QR</span><span>Quiet Ritual</span></a>
+    <div class="qr-links"><a href="#sleeve">The sleeve</a><a href="#app">The app</a><a href="#privacy">Privacy</a></div>
+  </div>
+</header>
 
+<main id="top">
+<section class="qr-hero">
+  <div class="qr-wrap">
+    <div>
+      <span class="qr-eyebrow">Disguised to everyone but you</span>
+      <h1>Nobody sees it. <em>You never lose it.</em></h1>
+      <p class="qr-lede">A sculpted sleeve that turns your pill pack into an elegant card wallet, with a hidden tracker slot and a private companion app that keeps your ritual quietly on track.</p>
+      <div class="qr-ctas">
+        <a class="qr-cta solid" href="#app">Try the app</a>
+        <a class="qr-cta" href="#sleeve">Discover the sleeve</a>
+      </div>
+    </div>
+    <div class="qr-stage" aria-hidden="true">
+      <div class="qr-halo"></div>
+      <div class="qr-object">
+        <div class="qr-blister" id="qr-blister"></div>
+        <div class="qr-sleeve"><div class="qr-flap"></div><div class="qr-snap"></div><div class="qr-foil">QR</div></div>
+      </div>
+      <span class="qr-call c1">Fits your 28-day pack</span>
+      <span class="qr-call c2">Hidden tracker slot</span>
+    </div>
+  </div>
+</section>
+
+<div class="qr-strip"><div class="qr-wrap">
+  <span>Discreet</span><b>·</b><span>Never lost</span><b>·</b><span>Private by design</span><b>·</b><span>Free at its core</span>
+</div></div>
+
+<section class="qr-sec" id="sleeve">
+  <div class="qr-wrap">
+    <div class="qr-reveal">
+      <span class="qr-eyebrow">The sleeve</span>
+      <h2 class="qr-h2">An object you are <em>glad to carry.</em></h2>
+      <p class="qr-lede">Designed like a piece of fine leather goods, so the most personal thing in your bag looks like the most beautiful one.</p>
+    </div>
+    <div class="qr-feats">
+      <div class="qr-feat qr-reveal"><div class="qr-num">01</div><h3>Disguised</h3><p>Your pill pack slides inside and becomes an elegant card wallet. Nobody needs to know what is in it.</p></div>
+      <div class="qr-feat qr-reveal"><div class="qr-num">02</div><h3>Never lost</h3><p>A hidden slot holds a slim tracker card, so the app can find your pack in a tote, a drawer or a hotel room.</p></div>
+      <div class="qr-feat qr-reveal"><div class="qr-num">03</div><h3>Made to keep</h3><p>Fluted vegan leather, a gold snap and your QR monogram in foil. Built to last pack after pack.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="qr-sec qr-app" id="app">
+  <div class="qr-wrap">
+    <div class="qr-reveal">
+      <span class="qr-eyebrow">The companion app</span>
+      <h2 class="qr-h2">Your pack, <em>mirrored.</em></h2>
+      <p class="qr-lede">The app shows your real 28-day pack. Pop today's pill with a tap and it quietly keeps count, so you never wonder whether you took it.</p>
+      <ul class="qr-list">
+        <li><span class="k">i.</span><div><strong>Today</strong><small>Pink active pills, the white reminder week, and empty wells for days you have taken.</small></div></li>
+        <li><span class="k">ii.</span><div><strong>Discreet reminders</strong><small>A gentle nudge at your time that never mentions pills on your lock screen.</small></div></li>
+        <li><span class="k">iii.</span><div><strong>Find</strong><small>Locate your pack through the tracker card tucked inside the sleeve.</small></div></li>
+        <li><span class="k">iv.</span><div><strong>Learn</strong><small>Short, clinician-reviewed clips. Calm, trustworthy, never alarming.</small></div></li>
+      </ul>
+    </div>
+    <div class="qr-phonecol qr-reveal">
 <div class="phone">
   <div class="top">
     <div class="row">
@@ -163,7 +349,45 @@
   </nav>
 </div>
 
-<p class="note">Interactive concept mockup. Tap "Take today's pill" to pop it, and use the tabs to explore Find, Learn, and Me.</p>
+      <span class="qr-try">Try it · tap today's pill</span>
+    </div>
+  </div>
+</section>
+
+<section class="qr-sec qr-dark">
+  <div class="qr-wrap qr-reveal">
+    <span class="qr-eyebrow">Beyond the pill</span>
+    <h2 class="qr-h2">One quiet home for your <em>reproductive health.</em></h2>
+    <p class="qr-lede">The sleeve is made for the pill. The app welcomes every method, each with its own calm daily view.</p>
+    <div class="qr-chips">
+      <span class="hero-chip">The pill</span><span>Patch</span><span>Ring</span><span>Shot</span><span>IUD</span><span>Implant</span><span>Condoms &amp; non-hormonal</span><span>Period care</span>
+    </div>
+  </div>
+</section>
+
+<section class="qr-sec qr-privacy" id="privacy">
+  <div class="qr-wrap">
+    <div class="qr-reveal">
+      <span class="qr-eyebrow">Privacy first</span>
+      <h2 class="qr-h2">Yours alone.</h2>
+      <p class="qr-lede">Your health is nobody's business but yours. The app was built around that from the very first line.</p>
+    </div>
+    <div class="qr-promises">
+      <div class="qr-promise qr-reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><h3>Kept on your phone</h3><p>Your pack, reminders and settings stay on your device. No account needed.</p></div>
+      <div class="qr-promise qr-reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Never sold</h3><p>No third-party trackers, and your data is never sold. Not now, not later.</p></div>
+      <div class="qr-promise qr-reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8.2a4.3 4.3 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"/></svg><h3>Free at its core</h3><p>The essentials are free, always. No paywall between you and your daily ritual.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="qr-foot">
+  <div class="qr-wrap">
+    <div class="qr-mono">QR</div>
+    <h2>Disguised to everyone but you.</h2>
+    <p>Quiet Ritual is in development. This page is a concept preview.<br>The app shares general information, not medical advice.</p>
+  </div>
+</footer>
 
 <script>
   var today = 12, total = 28, active = 21;
@@ -227,6 +451,19 @@
   document.querySelectorAll('.toggle').forEach(function(t){ t.addEventListener('click', function(){ t.classList.toggle('off'); }); });
 
   refresh();
+
+  // Hero blister pack: 21 active pills, then 7 reminder pills.
+  var bl = document.getElementById('qr-blister');
+  for (var i = 1; i <= 28; i++){ var pill = document.createElement('i'); if (i > 21) pill.className = 'w'; bl.appendChild(pill); }
+
+  // Sections fade in gently as they scroll into view.
+  var items = document.querySelectorAll('.qr-reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.15});
+    items.forEach(function(el){ io.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('in'); }); }
 </script>
 </body>
 </html>

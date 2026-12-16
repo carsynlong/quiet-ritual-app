@@ -4,7 +4,7 @@
 Quiet Ritual is a luxury, discreet birth control sleeve. It hides the pill pack so it looks like an elegant card wallet. It has a hidden slot for an AirTag-style tracker card and comes with a companion app. This folder contains the app mockup, a single-file HTML prototype in `index.html`.
 
 ## Repo layout
-- `index.html`: the clickable mockup. Keep it at the root so GitHub Pages can publish it.
+- `index.html`: the public brand page (live at https://carsynlong.github.io/quiet-ritual-app/ from `main`). An oxblood hero with a CSS-drawn sleeve, then the sleeve, the app (with the clickable phone mockup), every method, privacy, and footer sections. Page styles use a `qr-` prefix so they never clash with the phone mockup's own styles. Keep it at the root so GitHub Pages can publish it.
 - `docs/`: the concept brief and the sleeve spec sheet (Word files).
 - `app/`: the real phone app, React Native with Expo. Colors and fonts live in `app/src/theme.js`.
   - `app/src/screens/TodayScreen.js` is a shell: header, then one Today view per method the user chose (saved under `quiet-ritual/methods`, default pill).
