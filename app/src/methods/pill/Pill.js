@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Platform, Pressable, StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import { colors } from '../../theme';
 
 const native = Platform.OS !== 'web';
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PACK_DAYS, isComplete, parseSaved, pillStatus, pillType, popPill, undoPill } from '../src/pack.mjs';
+import { PACK_DAYS, isComplete, parseSaved, pillStatus, pillType, popPill, undoPill } from '../src/methods/pill/pack.mjs';
 
 const days = Array.from({ length: PACK_DAYS }, (_, i) => i + 1);
 
