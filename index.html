@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiet Ritual — App Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ox:#5E1F35;--gold:#C9A86A;--goldtext:#9A7B33;--rose:#DCB7B0;--ivory:#F4ECDD;--ink:#1E1B1C;--card:#FFFBF5;--line:#E4D9C7;--muted:#8A7B6B;--pink:#E3A9BC;--pinkedge:#D98BA6;--empty:#E8DCC9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Jost',sans-serif;background:#EFE9DE;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 16px}
+  .brand{text-align:center;margin-bottom:28px}
+  .brand h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:44px;letter-spacing:.06em;color:var(--ox)}
+  .brand p{font-weight:300;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--goldtext);margin-top:6px}
+  .phone{width:340px;height:700px;background:var(--ivory);border:9px solid var(--ink);border-radius:42px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(30,27,28,.25)}
+  .top{background:var(--ox);padding:22px 20px 18px}
+  .top .row{display:flex;justify-content:space-between;align-items:center}
+  .wordmark{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:21px;letter-spacing:.08em}
+  .sub{color:#E9D7C0;font-size:12px;margin-top:4px;font-weight:300}
+  .screen{flex:1;overflow-y:auto;padding:18px;display:none}
+  .screen.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}
+  .today{display:flex;align-items:center;gap:14px}
+  .bigpill{width:52px;height:52px;border-radius:50%;background:var(--pink);border:1px solid var(--pinkedge);flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--ox);transition:transform .2s}
+  .bigpill:active{transform:scale(.92)}
+  .label{color:var(--ox);font-size:15px;font-weight:500}
+  .muted{color:var(--muted);font-size:12px;margin-top:2px}
+  .btn{width:100%;margin-top:12px;background:var(--ox);color:var(--ivory);border:none;border-radius:13px;padding:14px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;letter-spacing:.02em}
+  .link{display:block;text-align:center;margin-top:10px;color:var(--goldtext);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .section{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}
+  .section span:first-child{color:var(--ox);font-size:13px;font-weight:500}
+  .section span:last-child{color:var(--goldtext);font-size:12px}
+  .pack{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .well{aspect-ratio:1;border-radius:50%}
+  .well.taken{background:var(--empty);box-shadow:inset 0 1px 3px rgba(0,0,0,.14)}
+  .well.active{background:var(--pink);border:1px solid var(--pinkedge)}
+  .well.rem{background:#FBF7F0;border:1px solid var(--line)}
+  .well.now{outline:2px solid var(--gold);outline-offset:2px;animation:glow 2s ease-in-out infinite}
+  @keyframes glow{50%{outline-color:#E9D7A8}}
+  .legend{display:flex;gap:14px;justify-content:center;margin-top:12px;color:var(--muted);font-size:11px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:0;margin-right:3px}
+  .find-map{height:230px;border-radius:16px;background:#E6DDCC;position:relative;overflow:hidden;border:1px solid var(--line)}
+  .find-map .road{position:absolute;background:#F4ECDD}
+  .pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(94,31,53,.15);display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite}
+  .pin span{width:22px;height:22px;border-radius:50%;background:var(--ox);border:3px solid var(--gold)}
+  @keyframes pulse{50%{box-shadow:0 0 0 14px rgba(94,31,53,.06)}}
+  .clip{overflow:hidden;padding:0;margin-bottom:12px}
+  .clip .thumb{height:96px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--ox);position:relative}
+  .clip .dur{position:absolute;top:8px;right:8px;background:var(--ox);color:#E9D7C0;font-size:10px;padding:2px 8px;border-radius:20px}
+  .clip .meta{padding:10px 13px}
+  .clip .t{color:var(--ox);font-size:13px;font-weight:500}
+  .clip .rv{color:var(--goldtext);font-size:11px;margin-top:3px}
+  .opt{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;font-family:inherit;font-size:13px;color:var(--ox);cursor:pointer;margin-bottom:9px}
+  .opt.sel{border-color:var(--gold);background:#FBF4E6}
+  .guide{background:#F3E7E9;border:1px solid #E3C9D0;border-radius:14px;padding:14px;color:var(--ox);font-size:13px;line-height:1.6;margin-top:4px}
+  .fine{color:#B7A894;font-size:10px;text-align:center;margin-top:12px}
+  .row-item{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ox)}
+  .toggle{width:38px;height:22px;border-radius:20px;background:var(--ox);position:relative;cursor:pointer}
+  .toggle::after{content:'';position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--gold)}
+  .toggle.off{background:var(--line)}
+  .toggle.off::after{right:auto;left:3px;background:#fff}
+  .sleeve{height:120px;border-radius:16px;background:var(--ox);position:relative;margin-bottom:14px;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 14px)}
+  .sleeve .flap{position:absolute;top:0;left:0;right:0;height:42px;background:#551B2F;border-radius:16px 16px 0 0;border-bottom:1px solid rgba(201,168,106,.5)}
+  .sleeve .snap{position:absolute;top:35px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--gold)}
+  .sleeve .mono{position:absolute;right:16px;bottom:12px;font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:20px;font-weight:600;letter-spacing:.1em}
+  nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:var(--card);padding:10px 0 16px}
+  nav button{background:none;border:none;font-family:inherit;color:#B7A894;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+  nav button.on{color:var(--ox)}
+  nav svg{width:21px;height:21px}
+  .note{max-width:520px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;margin-top:26px}
+</style>
+</head>
+<body>
+
+<div class="brand">
+  <h1>Quiet Ritual</h1>
+  <p>Disguised to everyone but you</p>
+</div>
+
+<div class="phone">
+  <div class="top">
+    <div class="row">
+      <span class="wordmark">Quiet Ritual</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A86A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    </div>
+    <div class="sub" id="subtitle">Good evening, Carsyn</div>
+  </div>
+
+  <!-- TODAY -->
+  <section class="screen active" id="s-today">
+    <div class="card today">
+      <div class="bigpill" id="bigpill" role="button" tabindex="0" aria-label="Take today's pill"></div>
+      <div>
+        <div class="label" id="daylabel">Today · Day 12</div>
+        <div class="muted" id="status">Active pill · not taken yet</div>
+      </div>
+    </div>
+    <button class="btn" id="take">Take today's pill</button>
+    <span class="link" data-go="missed">Missed a pill?</span>
+    <div class="section"><span>Your pack</span><span id="streak">11-day streak</span></div>
+    <div class="card"><div class="pack" id="pack"></div></div>
+    <div class="legend">
+      <span><span class="dot" style="background:#E3A9BC"></span>active</span>
+      <span><span class="dot" style="background:#FBF7F0;border:1px solid #E4D9C7"></span>reminder</span>
+      <span><span class="dot" style="background:#E8DCC9"></span>taken</span>
+    </div>
+  </section>
+
+  <!-- FIND -->
+  <section class="screen" id="s-find">
+    <div class="find-map">
+      <div class="road" style="left:0;right:0;top:38%;height:14px"></div>
+      <div class="road" style="top:0;bottom:0;left:30%;width:12px"></div>
+      <div class="road" style="top:0;bottom:0;left:72%;width:10px"></div>
+      <div class="pin"><span></span></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="label">Your pack is in your tote</div>
+      <div class="muted">Last seen 2 min ago · Home</div>
+    </div>
+    <button class="btn">Play a sound</button>
+    <span class="link">Get directions</span>
+  </section>
+
+  <!-- LEARN -->
+  <section class="screen" id="s-learn">
+    <div class="card clip"><div class="thumb" style="background:#DCB7B0">&#9654;<span class="dur">0:45</span></div><div class="meta"><div class="t">How the pill actually works</div><div class="rv">&#10003; Medically reviewed</div></div></div>
+    <div class="card clip"><div class="thumb" style="background:#C9A86A">&#9654;<span class="dur">1:10</span></div><div class="meta"><div class="t">Myths about coming off it</div><div class="rv">&#10003; Medically reviewed</div></div></div>
+    <div class="card clip"><div class="thumb" style="background:#E3A9BC">&#9654;<span class="dur">0:38</span></div><div class="meta"><div class="t">Spotting: is it normal?</div><div class="rv">&#10003; Medically reviewed</div></div></div>
+    <div class="card clip"><div class="thumb" style="background:#5E1F35;color:#C9A86A">&#9654;<span class="dur">0:52</span></div><div class="meta"><div class="t">Starting a new pack, explained</div><div class="rv">&#10003; Medically reviewed</div></div></div>
+  </section>
+
+  <!-- MISSED -->
+  <section class="screen" id="s-missed">
+    <div class="label" style="margin-bottom:4px">Missed a pill?</div>
+    <div class="muted" style="margin-bottom:14px">Take a breath. When was your last pill?</div>
+    <button class="opt" data-k="a">Less than 24 hours late</button>
+    <button class="opt" data-k="b">More than 24 hours late</button>
+    <button class="opt" data-k="c">I threw up after taking it</button>
+    <div class="guide" id="guide">Pick an option for calm, step-by-step guidance for your pill type.</div>
+    <div class="fine">General guidance, not medical advice. Check your pill leaflet or call your provider.</div>
+    <span class="link" data-go="today">Back to today</span>
+  </section>
+
+  <!-- ME -->
+  <section class="screen" id="s-me">
+    <div class="sleeve"><div class="flap"></div><div class="snap"></div><div class="mono">QR</div></div>
+    <div class="label">Your sleeve · Oxblood</div>
+    <div class="muted" style="margin-bottom:10px">Fluted vegan leather, gold-foil monogram</div>
+    <div class="row-item">Discreet notifications<div class="toggle"></div></div>
+    <div class="row-item">Face ID lock<div class="toggle"></div></div>
+    <div class="row-item">Disguise app icon<div class="toggle off"></div></div>
+    <div class="row-item">Reminder time<span style="color:var(--goldtext)">9:00 pm</span></div>
+    <div class="row-item" style="border:none">Data stays on this device<span style="color:var(--goldtext)">&#10003;</span></div>
+  </section>
+
+  <nav>
+    <button class="on" data-go="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l8-8a4.95 4.95 0 1 1 7 7l-8 8a4.95 4.95 0 1 1-7-7z"/><path d="M8.5 8.5l7 7"/></svg>Today</button>
+    <button data-go="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Find</button>
+    <button data-go="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Learn</button>
+    <button data-go="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Me</button>
+  </nav>
+</div>
+
+<p class="note">Interactive concept mockup. Tap "Take today's pill" to pop it, and use the tabs to explore Find, Learn, and Me.</p>
+
+<script>
+  var today = 12, total = 28, active = 21;
+  var subtitles = {today:'Good evening, Carsyn', find:'Find my pack', learn:'Calm, trustworthy, clinician-reviewed', missed:"Let's sort it out", me:'Your sleeve and settings'};
+
+  function renderPack(){
+    var pack = document.getElementById('pack'); pack.innerHTML = '';
+    for (var d = 1; d <= total; d++){
+      var w = document.createElement('div');
+      w.className = 'well ' + (d < today ? 'taken' : (d <= active ? 'active' : 'rem')) + (d === today ? ' now' : '');
+      pack.appendChild(w);
+    }
+  }
+  function refresh(){
+    var dl = document.getElementById('daylabel'), st = document.getElementById('status'),
+        bp = document.getElementById('bigpill'), tk = document.getElementById('take');
+    bp.textContent = '';
+    if (today > total){
+      dl.textContent = 'Pack complete'; st.textContent = 'Start your new pack tomorrow';
+      bp.style.background = '#E8DCC9'; bp.style.border = 'none'; tk.style.display = 'none';
+    } else {
+      var isActive = today <= active;
+      dl.textContent = 'Today · Day ' + today;
+      st.textContent = (isActive ? 'Active pill' : 'Reminder pill') + ' · not taken yet';
+      bp.style.background = isActive ? '#E3A9BC' : '#FBF7F0';
+      bp.style.border = isActive ? '1px solid #D98BA6' : '1px solid #E4D9C7';
+    }
+    document.getElementById('streak').textContent = (today - 1) + '-day streak';
+    renderPack();
+  }
+  function take(){
+    if (today > total) return;
+    document.getElementById('status').textContent = 'Taken just now';
+    document.getElementById('bigpill').textContent = '✓';
+    setTimeout(function(){ today++; refresh(); }, 700);
+  }
+  function go(name){
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+    document.getElementById('s-' + name).classList.add('active');
+    document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.go === name); });
+    document.getElementById('subtitle').textContent = subtitles[name];
+  }
+
+  document.getElementById('take').addEventListener('click', take);
+  document.getElementById('bigpill').addEventListener('click', take);
+  document.getElementById('bigpill').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); take(); } });
+  document.querySelectorAll('[data-go]').forEach(function(el){ el.addEventListener('click', function(){ go(el.dataset.go); }); });
+
+  var guides = {
+    a: "Take it now, even if that means two in one day. You're still protected, no backup needed. Then carry on as normal.",
+    b: "Take the most recent missed pill now and keep going. Use backup (like condoms) for 7 days. If you had sex in the last few days, ask about emergency options.",
+    c: "If you were sick within about 2 hours, treat it as a missed pill and take another from a spare strip. If sickness continues, use backup for 7 days."
+  };
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      document.getElementById('guide').textContent = guides[b.dataset.k];
+    });
+  });
+  document.querySelectorAll('.toggle').forEach(function(t){ t.addEventListener('click', function(){ t.classList.toggle('off'); }); });
+
+  refresh();
+</script>
+</body>
+</html>
