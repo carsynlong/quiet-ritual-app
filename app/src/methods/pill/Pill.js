@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Platform, Pressable, StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import { colors } from '../../theme';
 
 const native = Platform.OS !== 'web';
 
-// One blister. Upcoming = pill, today = glowing pill you can tap, taken = empty well.
+// One blister. Upcoming = pill, today = glowing pill, taken = empty well,
+// missed = the pill is still there, with a soft ring. Tappable when given onPress.
 // The screen sets `popping`; the pill animates out, then calls onPopped.
-export default function Pill({ day, type, status, size, reduceMotion, popping, onPress, onPopped }) {
+export default function Pill({ type, status, size, label, reduceMotion, popping, onPress, onPopped }) {
   const pop = useRef(new Animated.Value(0)).current;
   const glow = useRef(new Animated.Value(1)).current;
   const finish = useRef(onPopped);
@@ -40,11 +41,11 @@ export default function Pill({ day, type, status, size, reduceMotion, popping, o
 
   const well = size * 0.84;
   const round = { width: well, height: well, borderRadius: well / 2 };
-  const kind = type === 'active' ? 'active pill' : 'reminder pill';
 
   const blister = (
     <>
       {isToday && <Animated.View style={[styles.glow, round, { opacity: glow }]} />}
+      {status === 'missed' && <View style={[styles.missedRing, { width: size, height: size, borderRadius: size / 2 }]} />}
       <View style={[styles.well, round]} />
       {status !== 'taken' && (
         <Animated.View
@@ -67,22 +68,22 @@ export default function Pill({ day, type, status, size, reduceMotion, popping, o
   );
 
   const box = [styles.cell, { width: size, height: size }];
-  if (isToday) {
+  if (onPress) {
     return (
       <Pressable
-        testID="today-pill"
+        testID={isToday ? 'today-pill' : undefined}
         style={box}
-        hitSlop={4}
+        hitSlop={2}
         onPress={onPress}
         accessibilityRole="button"
-        accessibilityLabel={`Day ${day}, today, ${kind}. Mark as taken`}
+        accessibilityLabel={label}
       >
         {blister}
       </Pressable>
     );
   }
   return (
-    <View style={box} accessible accessibilityRole="image" accessibilityLabel={`Day ${day}, ${kind}, ${status}`}>
+    <View style={box} accessible accessibilityRole="image" accessibilityLabel={label}>
       {blister}
     </View>
   );
@@ -96,4 +97,5 @@ const styles = StyleSheet.create({
   active: { backgroundColor: colors.active, borderColor: colors.activeEdge },
   reminder: { backgroundColor: colors.reminder, borderColor: colors.line },
   today: { borderWidth: 2, borderColor: colors.gold },
+  missedRing: { position: 'absolute', borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.oxblood },
 });

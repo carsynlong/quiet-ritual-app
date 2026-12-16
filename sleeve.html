@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design your sleeve — Quiet Ritual</title>
+<meta name="description" content="Design your Quiet Ritual sleeve: choose the fit for your pill pack, the leather, colour, hardware, monogram and lining, and turn it all the way around.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ox:#5E1F35;--gold:#C9A86A;--goldtext:#8A6B2A;--rose:#DCB7B0;--ivory:#F4ECDD;--ink:#1E1B1C;--card:#FFFBF5;--line:#E4D9C7;--muted:#6F6154;
+    --leather:#5E1F35;--thread:rgba(201,168,106,.55);--lining:#E7D3AE;
+    --metal:linear-gradient(100deg,#9C7B3C,#F1D9A0 40%,#C9A86A 60%,#8D6E33);--metal-snap:radial-gradient(circle at 35% 30%,#F3DDA8,#C9A86A 45%,#8D6E33)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ivory)}
+  body{font-family:'Jost',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer}
+
+  /* Top bar */
+  .bar{background:var(--ox)}
+  .bar .in{max-width:1240px;margin:0 auto;padding:0 28px;height:72px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .mono{width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,168,106,.55);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;letter-spacing:.1em;color:var(--gold)}
+  .logo b{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:20px;letter-spacing:.1em;color:#F1E3D0}
+  .bar a.back{color:#E2CDBE;font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
+  .bar a.back:hover{color:var(--gold)}
+
+  /* Layout */
+  .wrap{max-width:1240px;margin:0 auto;padding:40px 28px 70px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.85fr);gap:44px;align-items:start}
+  .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--goldtext)}
+  .eyebrow::before{content:'';width:34px;height:1px;background:currentColor;opacity:.7}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,4vw,52px);line-height:1.05;color:var(--ox);margin-top:12px}
+  h1 em{font-style:italic;font-weight:400;color:var(--goldtext)}
+
+  /* Stage */
+  .stagecol{position:sticky;top:20px}
+  .stage{position:relative;height:560px;margin-top:22px;border-radius:28px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;
+    background:radial-gradient(70% 60% at 50% 42%,#FFFDF8 0%,#F3EADB 60%,#E9DDC9 100%);border:1px solid var(--line)}
+  .stage:active{cursor:grabbing}
+  .floor{position:absolute;left:50%;top:76%;width:360px;height:60px;margin-left:-180px;border-radius:50%;background:radial-gradient(closest-side,rgba(62,18,34,.28),rgba(62,18,34,0));filter:blur(6px)}
+  .scene{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 40%}
+  .turn{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d}
+  .turn.ease{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .obj,.obj *{transform-style:preserve-3d}
+  .face{position:absolute;left:0;top:0;background-color:var(--leather);backface-visibility:hidden}
+  .face::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+  .lit-front::after{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%,rgba(0,0,0,.14))}
+  .lit-back::after{background:linear-gradient(200deg,rgba(255,255,255,.06),rgba(0,0,0,.22))}
+  .lit-side::after{background:linear-gradient(90deg,rgba(0,0,0,.30),rgba(0,0,0,.14))}
+  .lit-bottom::after{background:rgba(0,0,0,.38)}
+  .lit-top::after{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.06))}
+  .stitch{position:absolute;inset:7px;border:1px dashed var(--thread);border-radius:inherit;pointer-events:none}
+  .lining{background-color:var(--lining)!important;background-image:none!important}
+  .lining::after{background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.02))}
+  .snap{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--metal-snap);box-shadow:0 2px 5px rgba(0,0,0,.45);left:50%;margin-left:-10px}
+  .monogram{position:absolute;font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.14em;white-space:nowrap;line-height:1}
+  .monogram.foil{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .monogram.deboss{color:rgba(0,0,0,.30);text-shadow:0 1px 0 rgba(255,255,255,.18)}
+  .pocket{position:absolute;left:14%;right:14%;top:38%;height:3px;border-radius:2px;background:rgba(0,0,0,.45);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+  .pocket::before{content:'';position:absolute;left:-10px;right:-10px;top:-14px;bottom:-40px;border:1px dashed var(--thread);border-radius:8px}
+  .card-edge{position:absolute;left:30%;right:30%;top:calc(38% - 5px);height:5px;border-radius:2px 2px 0 0;background:#24201F}
+  .card-edge::after{content:'';position:absolute;right:6px;top:1px;width:3px;height:3px;border-radius:50%;background:var(--gold)}
+
+  /* Pill pack */
+  .pack{position:absolute;left:0;top:0;border-radius:8px;background:linear-gradient(160deg,#FBF7F0,#E3D8C6);padding:10px;display:grid;gap:5px;align-content:start;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .pack i{display:block;aspect-ratio:1;border-radius:50%;background:#E3A9BC;border:1px solid #D98BA6;box-shadow:inset 0 -2px 2px rgba(0,0,0,.08)}
+  .pack i.w{background:#FBF7F0;border-color:#E4D9C7}
+  .pack .ring{position:absolute;inset:0}
+  .pack .ring i{position:absolute;width:14px}
+
+  /* View controls */
+  .views{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px}
+  .views button{border:1px solid rgba(94,31,53,.25);background:rgba(255,251,245,.85);backdrop-filter:blur(6px);color:var(--ox);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;border-radius:999px;min-height:40px}
+  .views button:hover,.views button.on{background:var(--ox);color:#F6EBDD;border-color:var(--ox)}
+  .hint{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldtext);opacity:.85;pointer-events:none}
+  .caption{display:flex;justify-content:space-between;gap:16px;margin-top:16px;color:var(--muted);font-size:14px}
+  .caption strong{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;color:var(--ox);display:block}
+
+  /* Steps panel */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;margin-top:6px}
+  .steps{display:flex;gap:6px;margin-bottom:26px}
+  .steps button{flex:1;height:4px;border:none;border-radius:4px;background:var(--line);padding:0;position:relative}
+  .steps button.done{background:var(--gold)}
+  .steps button.cur{background:var(--ox)}
+  .steps button::after{content:'';position:absolute;inset:-12px 0}
+  .stepnum{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--goldtext)}
+  .panel h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;color:var(--ox);margin-top:6px}
+  .panel p.lead{font-weight:300;font-size:15px;line-height:1.7;color:var(--muted);margin-top:6px}
+  .opts{display:grid;gap:12px;margin-top:22px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opts.four{grid-template-columns:repeat(4,1fr)}
+  .opt{display:flex;gap:14px;align-items:center;text-align:left;background:#FFFDF9;border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  .opt:hover{border-color:#D8C6A6}
+  .opt[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#FBF4E6}
+  .opt .t{font-weight:500;font-size:15px;color:var(--ox)}
+  .opt .d{font-weight:300;font-size:13px;line-height:1.55;color:var(--muted);margin-top:2px}
+  .opt .sz{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldtext);margin-top:6px}
+  .opt.col{flex-direction:column;align-items:stretch;text-align:center;gap:8px;padding:10px}
+  .icon{flex:none;width:58px;height:58px;display:grid;place-items:center}
+  .swatch{height:64px;border-radius:12px;background-color:var(--sw,#5E1F35);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .swatch.round{width:52px;height:52px;border-radius:50%;margin:0 auto}
+  .opt.col .t{font-size:13px}
+  .opt.col .d{font-size:11px;margin:0}
+  .field{margin-top:22px}
+  .field label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--goldtext);margin-bottom:8px}
+  .field input{width:100%;font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.2em;text-transform:uppercase;color:var(--ox);background:#FFFDF9;border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+  .field input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .field small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+  .btn{border:none;border-radius:999px;padding:15px 28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;min-height:48px}
+  .btn.primary{background:var(--ox);color:#F6EBDD}
+  .btn.primary:hover{background:#4E1729}
+  .btn.ghost{background:none;color:var(--goldtext);padding-left:4px}
+  .btn[disabled]{visibility:hidden}
+  .summary{margin-top:20px;border-top:1px solid var(--line)}
+  .summary div{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:14px}
+  .summary span{color:var(--muted)}
+  .summary b{font-weight:500;color:var(--ox);text-align:right}
+  .summary button{background:none;border:none;color:var(--goldtext);font-size:12px;text-decoration:underline;margin-left:10px}
+  .note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:16px}
+  .note a{color:var(--goldtext)}
+  .toast{font-size:13px;color:var(--ox);margin-top:10px;min-height:20px}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .presets button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#FFFDF9;border-radius:999px;padding:7px 14px 7px 8px;font-size:12px;color:var(--ox)}
+  .presets button:hover{border-color:var(--gold)}
+  .presets i{width:18px;height:18px;border-radius:50%;border:2px solid var(--pc2)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  @media (max-width:980px){
+    .wrap{grid-template-columns:1fr;gap:26px;padding-top:28px}
+    .stagecol{position:static}
+    .stage{height:420px}
+    .opts.four{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (max-width:520px){
+    .bar .in{padding:0 18px}.logo b{display:none}
+    .wrap{padding:22px 16px 50px}
+    .stage{height:360px;border-radius:22px}
+    .panel{padding:22px;border-radius:22px}
+    .opts.two{grid-template-columns:1fr}
+    .opts.four{grid-template-columns:repeat(2,1fr)}
+    .views button{padding:9px 12px;letter-spacing:.12em}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="in">
+  <a class="logo" href="index.html"><span class="mono">QR</span><b>Quiet Ritual</b></a>
+  <a class="back" href="index.html">← Back to home</a>
+</div></header>
+
+<main class="wrap">
+  <section class="stagecol" aria-label="Your sleeve">
+    <span class="eyebrow">Design your sleeve</span>
+    <h1>Made for your pack, <em>in your colours.</em></h1>
+    <div class="stage" id="stage">
+      <div class="hint" id="hint">Drag to turn</div>
+      <div class="floor"></div>
+      <div class="scene"><div class="turn ease" id="turn"><div class="obj" id="obj"></div></div></div>
+      <div class="views" role="group" aria-label="View">
+        <button data-view="front">Front</button>
+        <button data-view="side">Side</button>
+        <button data-view="back">Back</button>
+        <button data-view="open" id="openBtn">Open</button>
+        <button data-view="spin">360°</button>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite">
+      <div><strong id="name">The Oxblood Fluted</strong><span id="spec">Classic fit · Gold hardware</span></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <div class="steps" id="steps" role="tablist" aria-label="Steps"></div>
+    <div id="stepbody"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prev">← Back</button>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- Options ---------- */
+var PX = 26; // pixels per centimetre in the 3D view
+
+var FITS = [
+  {id:'classic', t:'Classic', d:'For 21-, 24- and 28-day blister cards and the minipill. The most common pack.', sz:'Fits packs up to about 10 × 8 cm', w:11.5, h:8.6, depth:1.3, cols:7, rows:4},
+  {id:'slim', t:'Slim', d:'For narrow, strip-style cards.', sz:'Fits packs about 6 × 12 cm', w:7.2, h:13, depth:1.2, cols:4, rows:7},
+  {id:'extended', t:'Extended', d:'Deeper, with room for a 91-day extended-cycle pack.', sz:'Classic size, twice as deep', w:11.5, h:8.6, depth:2.4, cols:7, rows:4},
+  {id:'compact', t:'Compact', d:'Round, for dial and compact-style dispensers. A nod to the first pill compact of 1963.', sz:'About 9.5 cm round', w:9.5, h:9.5, depth:2, round:true}
+];
+var LEATHERS = [
+  {id:'fluted', t:'Fluted', d:'Our signature vertical channels'},
+  {id:'smooth', t:'Smooth', d:'Soft, satin-finish calf'},
+  {id:'quilted', t:'Quilted', d:'Stitched diamond quilting'},
+  {id:'croc', t:'Croc', d:'Embossed croc grain'},
+  {id:'pebbled', t:'Pebbled', d:'Fine, tactile grain'},
+  {id:'crosshatch', t:'Crosshatch', d:'Scratch-resistant fine lines'},
+  {id:'woven', t:'Woven', d:'Hand-plaited strips'}
+];
+var COLOURS = [
+  {id:'oxblood', t:'Oxblood', hex:'#5E1F35', light:false},
+  {id:'noir', t:'Noir', hex:'#1E1B1C', light:false},
+  {id:'espresso', t:'Espresso', hex:'#3B2621', light:false},
+  {id:'midnight', t:'Midnight', hex:'#1D2433', light:false},
+  {id:'sage', t:'Sage', hex:'#7C8770', light:false},
+  {id:'cashmere', t:'Cashmere', hex:'#B49F8B', light:true},
+  {id:'rose', t:'Rose Nude', hex:'#DCB7B0', light:true},
+  {id:'ivory', t:'Ivory', hex:'#EFE6D6', light:true}
+];
+var METALS = [
+  {id:'gold', t:'Champagne gold', foil:'linear-gradient(100deg,#9C7B3C,#F1D9A0 40%,#C9A86A 60%,#8D6E33)', snap:'radial-gradient(circle at 35% 30%,#F3DDA8,#C9A86A 45%,#8D6E33)', thread:'rgba(201,168,106,.6)'},
+  {id:'rosegold', t:'Rose gold', foil:'linear-gradient(100deg,#9E6B5C,#F5D2C4 40%,#C89282 60%,#8A5546)', snap:'radial-gradient(circle at 35% 30%,#F7DCD0,#C89282 45%,#8A5546)', thread:'rgba(200,146,130,.6)'},
+  {id:'palladium', t:'Palladium', foil:'linear-gradient(100deg,#8E9196,#F6F7F8 40%,#C3C6CA 60%,#7D8086)', snap:'radial-gradient(circle at 35% 30%,#FFFFFF,#C3C6CA 45%,#7D8086)', thread:'rgba(200,203,207,.6)'},
+  {id:'gunmetal', t:'Gunmetal', foil:'linear-gradient(100deg,#3E4044,#A3A6AB 40%,#5E6166,#2C2E31)', snap:'radial-gradient(circle at 35% 30%,#B9BCC1,#5E6166 45%,#2C2E31)', thread:'rgba(120,124,130,.7)'}
+];
+var MONOS = [
+  {id:'foil', t:'Foil', d:'Pressed in your hardware tone'},
+  {id:'deboss', t:'Blind deboss', d:'Pressed in, no colour. The most discreet'},
+  {id:'none', t:'None', d:'A clean, unmarked front'}
+];
+var LININGS = [
+  {id:'champagne', t:'Champagne', hex:'#E7D3AE'},
+  {id:'blush', t:'Blush', hex:'#E9C6C0'},
+  {id:'ivory', t:'Ivory', hex:'#F4ECDD'},
+  {id:'noir', t:'Noir', hex:'#2A2526'}
+];
+var PRESETS = [
+  {t:'The Signature', s:{fit:'classic', leather:'fluted', colour:'oxblood', metal:'gold', mono:'foil', lining:'champagne'}},
+  {t:'Noir Quilted', s:{fit:'classic', leather:'quilted', colour:'noir', metal:'gunmetal', mono:'deboss', lining:'noir'}},
+  {t:'Ivory Croc', s:{fit:'classic', leather:'croc', colour:'ivory', metal:'gold', mono:'foil', lining:'blush'}},
+  {t:'Midnight Compact', s:{fit:'compact', leather:'smooth', colour:'midnight', metal:'palladium', mono:'foil', lining:'ivory'}}
+];
+
+/* Leather textures, layered over the colour. Dark and light lines, so they work on every colour. */
+function svgUrl(svg){ return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'; }
+var CROC = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="72"><g fill="rgba(255,255,255,.04)" stroke="rgba(0,0,0,.15)" stroke-width="1"><path d="M2 3h20q4 0 4 4v8q0 4-4 4H2q-4 0-4-4V7q0-4 4-4z"/><path d="M31 2h15q5 0 5 5v9q0 4-5 4H31q-4 0-4-4V7q0-5 4-5z"/><path d="M56 3h12q4 0 4 4v9q0 3-4 3H56q-3 0-3-3V7q0-4 3-4z"/><path d="M77 2h17q4 0 4 5v8q0 5-4 5H77q-3 0-3-5V7q0-5 3-5z"/><path d="M-7 25h18q4 0 4 4v9q0 4-4 4H-7q-4 0-4-4v-9q0-4 4-4z"/><path d="M20 24h22q4 0 4 5v9q0 4-4 4H20q-4 0-4-4v-9q0-5 4-5z"/><path d="M51 25h14q4 0 4 4v8q0 5-4 5H51q-4 0-4-5v-8q0-4 4-4z"/><path d="M74 25h20q4 0 4 4v9q0 4-4 4H74q-4 0-4-4v-9q0-4 4-4z"/><path d="M3 48h14q4 0 4 4v13q0 4-4 4H3q-4 0-4-4V52q0-4 4-4z"/><path d="M26 47h18q4 0 4 5v12q0 5-4 5H26q-4 0-4-5V52q0-5 4-5z"/><path d="M53 48h11q4 0 4 4v13q0 3-4 3H53q-4 0-4-3V52q0-4 4-4z"/><path d="M73 48h19q4 0 4 4v12q0 5-4 5H73q-3 0-3-5V52q0-4 3-4z"/></g></svg>');
+var PEBBLE = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05"/></filter><rect width="140" height="140" filter="url(#n)" opacity=".55"/></svg>');
+var WEAVE = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"><g stroke="rgba(0,0,0,.26)" stroke-width="1"><path d="M0 .5h14M0 4.5h14M0 9h14M0 13.5h14M14.5 14v14M19 14v14M23.5 14v14M27.5 14v14"/></g><g stroke="rgba(255,255,255,.07)" stroke-width="1"><path d="M0 2.5h14M0 7h14M0 11.5h14M16.5 14v14M21 14v14M25.5 14v14"/></g><g stroke="rgba(0,0,0,.26)" stroke-width="1"><path d="M14.5 0v14M19 0v14M23.5 0v14M27.5 0v14M0 14.5h14M0 19h14M0 23.5h14M0 27.5h14" transform="translate(0 0)" opacity="0"/></g><path d="M14 0h14v14H14z" fill="rgba(0,0,0,.08)"/><path d="M14.5 0v14M19 0v14M23.5 0v14" stroke="rgba(0,0,0,.26)"/><path d="M0 14h14v14H0z" fill="rgba(0,0,0,.08)"/><path d="M0 14.5h14M0 19h14M0 23.5h14" stroke="rgba(0,0,0,.26)"/></svg>');
+var TEXTURES = {
+  smooth: {img:'linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,0) 50%,rgba(0,0,0,.10))'},
+  fluted: {img:'linear-gradient(90deg,rgba(0,0,0,.26) 0 1.5px,rgba(255,255,255,.07) 1.5px 3px,transparent 3px)', size:'14px 100%'},
+  quilted: {img:'repeating-linear-gradient(45deg,transparent 0 21px,rgba(0,0,0,.24) 21px 22.5px,rgba(255,255,255,.09) 22.5px 23.5px),repeating-linear-gradient(-45deg,transparent 0 21px,rgba(0,0,0,.24) 21px 22.5px,rgba(255,255,255,.09) 22.5px 23.5px)'},
+  croc: {img:CROC, size:'96px 72px'},
+  pebbled: {img:PEBBLE, size:'140px 140px'},
+  crosshatch: {img:'repeating-linear-gradient(45deg,rgba(0,0,0,.09) 0 1px,transparent 1px 2.5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 2.5px),linear-gradient(135deg,rgba(255,255,255,.08),rgba(0,0,0,.06))'},
+  woven: {img:WEAVE, size:'28px 28px'}
+};
+
+/* ---------- State (kept in the link, so a design can be shared) ---------- */
+var DEFAULT = {fit:'classic', leather:'fluted', colour:'oxblood', metal:'gold', mono:'foil', initials:'QR', lining:'champagne'};
+var state = Object.assign({}, DEFAULT);
+(function readHash(){
+  var q = new URLSearchParams(location.hash.slice(1));
+  var lists = {fit:FITS, leather:LEATHERS, colour:COLOURS, metal:METALS, mono:MONOS, lining:LININGS};
+  Object.keys(lists).forEach(function(k){ var v = q.get(k); if (v && lists[k].some(function(o){ return o.id === v; })) state[k] = v; });
+  var i = q.get('initials'); if (i !== null) state.initials = clean(i);
+})();
+function clean(s){ return (s || '').toUpperCase().replace(/[^A-Z&]/g, '').slice(0, 3); }
+function find(list, id){ return list.filter(function(o){ return o.id === id; })[0]; }
+function saveHash(){ history.replaceState(null, '', '#' + new URLSearchParams(state).toString()); }
+
+/* ---------- 3D sleeve ---------- */
+var view = {x:-14, y:-30, open:false};
+var turn = document.getElementById('turn'), obj = document.getElementById('obj');
+
+function el(cls, css, parent, html){
+  var e = document.createElement('div'); e.className = cls;
+  if (css) Object.assign(e.style, css);
+  if (html) e.innerHTML = html;
+  (parent || obj).appendChild(e); return e;
+}
+// A flat panel of w x h, centred on the origin, then moved with `tf`.
+function panel(cls, w, h, tf, parent){
+  return el('face ' + cls, {width:w + 'px', height:h + 'px', marginLeft:(-w/2) + 'px', marginTop:(-h/2) + 'px', transform:tf}, parent);
+}
+function leather(e){
+  var tx = TEXTURES[state.leather];
+  e.style.backgroundImage = tx.img; e.style.backgroundSize = tx.size || 'auto';
+  return e;
+}
+function monogramEl(parent, size, css){
+  if (state.mono === 'none' || !state.initials) return;
+  var m = el('monogram ' + state.mono, Object.assign({fontSize:size + 'px'}, css), parent);
+  m.textContent = state.initials;
+}
+function pills(fit){
+  var p = '';
+  var n = fit.cols * fit.rows;
+  for (var i = 1; i <= n; i++) p += '<i class="' + (i > n - 7 ? 'w' : '') + '"></i>';
+  return p;
+}
+
+function build(){
+  var fit = find(FITS, state.fit), colour = find(COLOURS, state.colour), metal = find(METALS, state.metal);
+  var root = document.documentElement.style;
+  root.setProperty('--leather', colour.hex);
+  root.setProperty('--thread', metal.thread);
+  root.setProperty('--lining', find(LININGS, state.lining).hex);
+  root.setProperty('--metal', metal.foil);
+  root.setProperty('--metal-snap', metal.snap);
+  obj.innerHTML = '';
+  if (fit.round) buildCompact(fit); else buildSleeve(fit);
+  fitToStage();
+  applyView();
+}
+
+// Shrink the sleeve on small screens so the open pack and the view buttons never overlap it.
+function fitToStage(){
+  var fit = find(FITS, state.fit), st = document.getElementById('stage');
+  var sh = st.clientHeight, sw = st.clientWidth, h = (fit.round ? fit.w : fit.h) * PX, w = fit.w * PX;
+  var up = fit.round ? 0.9 * h : 1.05 * h;            // centre to top of the raised pack
+  var s = Math.min(1, (0.46 * sh - 14) / up, (0.54 * sh - 72) / (h / 2), (sw - 40) / (w * 1.15));
+  var scene = st.querySelector('.scene');
+  scene.style.transformOrigin = '50% 46%';
+  scene.style.transform = s < 1 ? 'scale(' + s.toFixed(3) + ')' : '';
+}
+window.addEventListener('resize', function(){ if (window.__fitT) clearTimeout(window.__fitT); window.__fitT = setTimeout(fitToStage, 120); });
+
+// Rectangular sleeve: a pocket open at the top, closed by a flap with a snap.
+function buildSleeve(fit){
+  var W = fit.w * PX, H = fit.h * PX, D = fit.depth * PX, F = H * 0.36, R = '14px';
+  var front = leather(panel('lit-front', W, H, 'translateZ(' + D/2 + 'px)'));
+  front.style.borderRadius = '6px 6px ' + R + ' ' + R;
+  el('stitch', null, front);
+  monogramEl(front, Math.round(H * 0.16), {right:'22px', bottom:'18px'});
+  var back = leather(panel('lit-back', W, H, 'rotateY(180deg) translateZ(' + D/2 + 'px)'));
+  back.style.borderRadius = '6px 6px ' + R + ' ' + R;
+  el('stitch', null, back); el('card-edge', null, back); el('pocket', null, back);
+  leather(panel('lit-side', D, H, 'rotateY(90deg) translateZ(' + W/2 + 'px)')).style.borderRadius = '3px 3px 8px 8px';
+  leather(panel('lit-side', D, H, 'rotateY(-90deg) translateZ(' + W/2 + 'px)')).style.borderRadius = '3px 3px 8px 8px';
+  leather(panel('lit-bottom', W, D, 'rotateX(-90deg) translateZ(' + H/2 + 'px)')).style.borderRadius = '8px';
+  // Lined opening seen from above when the flap is open
+  panel('lining lit-top', W - 6, D - 4, 'translateY(' + (-H/2 + 2) + 'px) rotateX(90deg)');
+
+  // The pill pack inside: slides up out of the top when open
+  var pw = W - 30, ph = H - 26;
+  var pack = el('pack', {width:pw + 'px', height:ph + 'px', marginLeft:(-pw/2) + 'px', marginTop:(-ph/2) + 'px',
+    gridTemplateColumns:'repeat(' + fit.cols + ',1fr)', padding:(fit.cols > 4 ? 12 : 14) + 'px'}, obj, pills(fit));
+  pack.id = 'pack';
+
+  // Flap: hinged on the top back edge. Its top lies across the opening, its front hangs down over the front.
+  var hinge = el('', {position:'absolute', left:0, top:0}, obj); hinge.id = 'hinge';
+  hinge.dataset.base = 'translate3d(0,' + (-H/2) + 'px,' + (-D/2) + 'px)';
+  var top = el('face lit-top', {width:W + 'px', height:(D + 2) + 'px', marginLeft:(-W/2) + 'px', transformOrigin:'50% 0', transform:'rotateX(90deg)', borderRadius:'4px'}, hinge);
+  leather(top);
+  var topIn = el('face lining', {width:W + 'px', height:(D + 2) + 'px', marginLeft:(-W/2) + 'px', transformOrigin:'50% 0', transform:'rotateX(90deg) rotateY(180deg)'}, hinge);
+  var flap = el('face lit-front', {width:(W + 2) + 'px', height:F + 'px', marginLeft:(-W/2 - 1) + 'px', transform:'translateZ(' + (D + 1.5) + 'px)', borderRadius:'0 0 ' + R + ' ' + R, boxShadow:'0 6px 10px rgba(0,0,0,.22)'}, hinge);
+  leather(flap); el('stitch', null, flap);
+  el('snap', {bottom:'10px'}, flap);
+  var flapIn = el('face lining', {width:(W + 2) + 'px', height:F + 'px', marginLeft:(-W/2 - 1) + 'px', transform:'translateZ(' + (D + 1) + 'px) rotateY(180deg)', borderRadius:'0 0 ' + R + ' ' + R}, hinge);
+}
+
+// Round compact: two discs and a rim. The lid hinges open at the top to show a round pill dial.
+function buildCompact(fit){
+  var Dm = fit.w * PX, r = Dm / 2, D = fit.depth * PX, N = 44;
+  var back = leather(panel('lit-back', Dm, Dm, 'rotateY(180deg) translateZ(' + D/2 + 'px)'));
+  back.style.borderRadius = '50%'; el('stitch', null, back);
+  var seg = Math.PI * Dm / N + 1;
+  for (var i = 0; i < N; i++){
+    var a = i * 360 / N;
+    var s = leather(panel('lit-side', seg, D, 'rotateZ(' + a + 'deg) translateY(' + (-r + 0.5) + 'px) rotateX(90deg)'));
+    var shade = 0.12 + 0.22 * (0.5 + 0.5 * Math.cos((a - 200) * Math.PI / 180));
+    s.style.boxShadow = 'inset 0 0 0 999px rgba(0,0,0,' + shade.toFixed(2) + ')';
+  }
+  // Inner bed with the pill dial
+  var bed = panel('lining', Dm - 10, Dm - 10, 'translateZ(' + (D/2 - 3) + 'px)');
+  bed.style.borderRadius = '50%';
+  var dial = el('pack', {width:(Dm - 34) + 'px', height:(Dm - 34) + 'px', left:'12px', top:'12px', borderRadius:'50%', padding:0}, bed);
+  var ring = el('ring', null, dial);
+  var rr = (Dm - 34) / 2 - 14;
+  for (var k = 0; k < 28; k++){
+    var t = (k / 28) * Math.PI * 2 - Math.PI / 2;
+    var p = document.createElement('i'); if (k >= 21) p.className = 'w';
+    p.style.left = ((Dm - 34) / 2 + rr * Math.cos(t) - 7) + 'px';
+    p.style.top = ((Dm - 34) / 2 + rr * Math.sin(t) - 7) + 'px';
+    ring.appendChild(p);
+  }
+  // Lid hinged at the top
+  var hinge = el('', {position:'absolute', left:0, top:0}, obj); hinge.id = 'hinge';
+  hinge.dataset.base = 'translate3d(0,' + (-r) + 'px,' + (D/2) + 'px)';
+  var lid = el('face lit-front', {width:Dm + 'px', height:Dm + 'px', marginLeft:(-r) + 'px', borderRadius:'50%', transform:'translateZ(3px)', boxShadow:'0 2px 6px rgba(0,0,0,.2)'}, hinge);
+  leather(lid); el('stitch', null, lid);
+  monogramEl(lid, Math.round(Dm * 0.16), {left:0, right:0, top:'50%', textAlign:'center', marginTop:(-Dm * 0.08) + 'px'});
+  var lidIn = el('face lining', {width:Dm + 'px', height:Dm + 'px', marginLeft:(-r) + 'px', borderRadius:'50%', transform:'translateZ(1px) rotateY(180deg)'}, hinge);
+  el('snap', {bottom:'-4px', width:'16px', height:'16px', marginLeft:'-8px'}, lid);
+}
+
+function applyView(){
+  turn.style.transform = 'rotateX(' + view.x + 'deg) rotateY(' + view.y + 'deg)';
+  var fit = find(FITS, state.fit), hinge = document.getElementById('hinge'), pack = document.getElementById('pack');
+  if (hinge) hinge.style.transform = hinge.dataset.base + ' rotateX(' + (view.open ? (fit.round ? 105 : 130) : 0) + 'deg)';
+  if (hinge) hinge.style.transition = 'transform .9s cubic-bezier(.2,.7,.2,1)';
+  if (pack){ pack.style.transition = 'transform .9s cubic-bezier(.2,.7,.2,1) ' + (view.open ? '.25s' : '0s');
+    pack.style.transform = view.open ? 'translateY(' + (-fit.h * PX * 0.52) + 'px)' : 'none'; }
+  document.getElementById('openBtn').textContent = view.open ? 'Close' : 'Open';
+}
+
+/* Turning: drag, buttons and a full 360 */
+var VIEWS = {front:{x:-6, y:0}, side:{x:-8, y:-78}, back:{x:-6, y:180}};
+var stage = document.getElementById('stage'), drag = null, spinning = null;
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+stage.addEventListener('pointerdown', function(e){
+  if (e.target.closest('button')) return;
+  stopSpin(); drag = {x:e.clientX, y:e.clientY, vx:view.x, vy:view.y};
+  turn.classList.remove('ease'); stage.setPointerCapture(e.pointerId);
+  document.getElementById('hint').style.opacity = 0;
+});
+stage.addEventListener('pointermove', function(e){
+  if (!drag) return;
+  view.y = drag.vy + (e.clientX - drag.x) * 0.45;
+  view.x = Math.max(-60, Math.min(30, drag.vx - (e.clientY - drag.y) * 0.3));
+  applyView();
+});
+function endDrag(){ if (drag){ drag = null; turn.classList.add('ease'); } }
+stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+// Keyboard: arrow keys turn the sleeve
+stage.tabIndex = 0; stage.setAttribute('aria-label', 'Sleeve preview. Use the arrow keys to turn it.');
+stage.addEventListener('keydown', function(e){
+  var k = {ArrowLeft:[0,-20], ArrowRight:[0,20], ArrowUp:[-10,0], ArrowDown:[10,0]}[e.key];
+  if (!k) return; e.preventDefault(); stopSpin();
+  view.y += k[1]; view.x = Math.max(-60, Math.min(30, view.x + k[0])); applyView();
+});
+function stopSpin(){ if (spinning){ cancelAnimationFrame(spinning); spinning = null; turn.classList.add('ease'); } }
+function spin(){
+  stopSpin();
+  if (reduce){ view.y += 90; applyView(); return; }
+  turn.classList.remove('ease');
+  var start = performance.now(), from = view.y, x0 = view.x;
+  (function step(now){
+    var t = Math.min((now - start) / 7000, 1), e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+    view.y = from + 360 * e; view.x = x0 + Math.sin(t * Math.PI) * -8; applyView();
+    spinning = t < 1 ? requestAnimationFrame(step) : (turn.classList.add('ease'), null);
+  })(start);
+}
+document.querySelectorAll('[data-view]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var v = b.dataset.view;
+    if (v === 'spin') return spin();
+    stopSpin();
+    if (v === 'open'){ view.open = !view.open; if (view.open){ view.x = -24; view.y = Math.round(view.y / 360) * 360 - 18; } applyView(); return; }
+    var target = VIEWS[v], base = Math.round((view.y - target.y) / 360) * 360;
+    view.x = target.x; view.y = base + target.y; applyView();
+  });
+});
+
+/* ---------- Steps ---------- */
+var STEPS = [
+  {k:'fit', n:'Your pack', lead:'Pill packs come in different shapes and sizes. Choose the fit that matches yours.'},
+  {k:'leather', n:'Leather', lead:'Each finish is cut from soft vegan leather and edge-painted by hand.'},
+  {k:'colour', n:'Colour', lead:'Quiet, considered colours that look at home in any bag.'},
+  {k:'metal', n:'Hardware', lead:'The snap, the stitching and the foil monogram follow this tone.'},
+  {k:'mono', n:'Monogram', lead:'Make it yours, or keep it perfectly anonymous.'},
+  {k:'lining', n:'Lining', lead:'A little colour you only see when you open it.'},
+  {k:'review', n:'Your sleeve', lead:'Here is your design. Turn it around, open it, and change anything you like.'}
+];
+var cur = 0;
+
+function iconFor(fit){
+  if (fit.round) return '<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="none" stroke="#5E1F35" stroke-width="1.4"/><circle cx="23" cy="23" r="13" fill="none" stroke="#C9A86A" stroke-dasharray="2 3"/></svg>';
+  var w = fit.w * 3.6, h = fit.h * 3.6, sw = fit.depth > 2 ? 3 : 1.4;
+  return '<svg width="50" height="50" viewBox="0 0 50 50"><rect x="' + (25 - w/2) + '" y="' + (25 - h/2) + '" width="' + w + '" height="' + h + '" rx="4" fill="none" stroke="#5E1F35" stroke-width="' + sw + '"/><line x1="' + (25 - w/2) + '" x2="' + (25 + w/2) + '" y1="' + (25 - h/2 + h*.36) + '" y2="' + (25 - h/2 + h*.36) + '" stroke="#C9A86A"/></svg>';
+}
+function swatchStyle(colourHex, tex){
+  var t = TEXTURES[tex];
+  return 'background-color:' + colourHex + ';background-image:' + t.img.replace(/"/g, "'") + ';background-size:' + (t.size || 'auto');
+}
+function optionButton(k, o, inner, cls){
+  return '<button class="opt ' + (cls || '') + '" data-k="' + k + '" data-v="' + o.id + '" aria-pressed="' + (state[k] === o.id) + '">' + inner + '</button>';
+}
+
+function renderStep(){
+  var s = STEPS[cur], col = find(COLOURS, state.colour), html = '';
+  html += '<div class="stepnum">Step ' + (cur + 1) + ' of ' + STEPS.length + '</div><h2>' + s.n + '</h2><p class="lead">' + s.lead + '</p>';
+  if (s.k === 'fit'){
+    html += '<div class="opts">' + FITS.map(function(o){ return optionButton('fit', o, '<span class="icon">' + iconFor(o) + '</span><span><div class="t">' + o.t + '</div><div class="d">' + o.d + '</div><div class="sz">' + o.sz + '</div></span>'); }).join('') + '</div>';
+    html += '<p class="note">Not sure? Lay your pack on a ruler. Sizes are approximate while we measure every major brand. <a href="https://github.com/carsynlong/quiet-ritual-app/blob/main/docs/pill-pack-formats.md" target="_blank" rel="noopener">Read our pack research</a>.</p>';
+    html += '<div class="presets" aria-label="Or start from a signature design">' + PRESETS.map(function(p, i){ var c = find(COLOURS, p.s.colour); return '<button data-preset="' + i + '" style="--pc2:' + (find(METALS,p.s.metal).id === 'gold' ? '#C9A86A' : '#B8B8B8') + '"><i style="background:' + c.hex + '"></i>' + p.t + '</button>'; }).join('') + '</div>';
+  } else if (s.k === 'leather'){
+    html += '<div class="opts four">' + LEATHERS.map(function(o){ return optionButton('leather', o, '<div class="swatch" style="' + swatchStyle(col.hex, o.id) + '"></div><div class="t">' + o.t + '</div><div class="d">' + o.d + '</div>', 'col'); }).join('') + '</div>';
+  } else if (s.k === 'colour'){
+    html += '<div class="opts four">' + COLOURS.map(function(o){ return optionButton('colour', o, '<div class="swatch" style="' + swatchStyle(o.hex, state.leather) + '"></div><div class="t">' + o.t + '</div>', 'col'); }).join('') + '</div>';
+  } else if (s.k === 'metal'){
+    html += '<div class="opts four">' + METALS.map(function(o){ return optionButton('metal', o, '<div class="swatch round" style="background:' + o.snap + '"></div><div class="t">' + o.t + '</div>', 'col'); }).join('') + '</div>';
+  } else if (s.k === 'mono'){
+    html += '<div class="opts">' + MONOS.map(function(o){ return optionButton('mono', o, '<span><div class="t">' + o.t + '</div><div class="d">' + o.d + '</div></span>'); }).join('') + '</div>';
+    if (state.mono !== 'none') html += '<div class="field"><label for="initials">Initials</label><input id="initials" maxlength="3" autocomplete="off" value="' + state.initials + '" aria-describedby="ih"><small id="ih">Up to three letters. Our QR monogram is the default.</small></div>';
+  } else if (s.k === 'lining'){
+    html += '<div class="opts four">' + LININGS.map(function(o){ return optionButton('lining', o, '<div class="swatch" style="background:' + o.hex + '"></div><div class="t">' + o.t + '</div>', 'col'); }).join('') + '</div>';
+  } else {
+    var rows = [['Fit', find(FITS, state.fit).t, 0], ['Leather', find(LEATHERS, state.leather).t, 1], ['Colour', col.t, 2], ['Hardware', find(METALS, state.metal).t, 3],
+      ['Monogram', state.mono === 'none' || !state.initials ? 'None' : find(MONOS, state.mono).t + ' · ' + state.initials, 4], ['Lining', find(LININGS, state.lining).t, 5]];
+    html += '<div class="summary">' + rows.map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '<button data-goto="' + r[2] + '">Change</button></b></div>'; }).join('') + '</div>';
+    html += '<p class="note">Every sleeve has a hidden slot on the back for the slim tracker card, so the app can always find your pack.</p>';
+    html += '<div class="nav" style="margin-top:18px"><button class="btn primary" id="share">Copy link to my design</button></div><div class="toast" id="toast"></div>';
+    html += '<p class="note">Quiet Ritual is in development. This is a design preview; colours on screen are a guide.</p>';
+  }
+  document.getElementById('stepbody').innerHTML = html;
+
+  document.getElementById('steps').innerHTML = STEPS.map(function(st, i){ return '<button role="tab" aria-label="Step ' + (i+1) + ': ' + st.n + '" aria-selected="' + (i === cur) + '" class="' + (i < cur ? 'done' : i === cur ? 'cur' : '') + '" data-goto="' + i + '"></button>'; }).join('');
+  document.getElementById('prev').disabled = cur === 0;
+  var next = document.getElementById('next');
+  next.style.display = cur === STEPS.length - 1 ? 'none' : '';
+  if (cur < STEPS.length - 1) next.textContent = cur === STEPS.length - 2 ? 'Review my sleeve' : 'Next: ' + STEPS[cur + 1].n;
+  updateCaption();
+
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click', function(){ state[b.dataset.k] = b.dataset.v; changed(b.dataset.k); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.goto); }); });
+  document.querySelectorAll('[data-preset]').forEach(function(b){
+    b.addEventListener('click', function(){ Object.assign(state, PRESETS[+b.dataset.preset].s); state.initials = state.initials || 'QR'; changed('fit'); });
+  });
+  var ini = document.getElementById('initials');
+  if (ini) ini.addEventListener('input', function(){ var v = clean(ini.value); if (ini.value !== v) ini.value = v; state.initials = v; build(); saveHash(); updateCaption(); });
+  var share = document.getElementById('share');
+  if (share) share.addEventListener('click', function(){
+    var t = document.getElementById('toast');
+    (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function(){ t.textContent = 'Link copied. Anyone with it sees your design.'; }, function(){ t.textContent = 'Copy this page’s address to share your design.'; });
+  });
+}
+
+function changed(k){
+  build(); saveHash();
+  // Show the part that changed: the lining is only visible when open, the back for the tracker slot.
+  if (k === 'lining' && !view.open){ view.open = true; view.x = -24; applyView(); }
+  if ((k === 'mono' || k === 'colour' || k === 'leather' || k === 'metal') && view.open){ view.open = false; applyView(); }
+  renderStep();
+}
+function updateCaption(){
+  var c = find(COLOURS, state.colour), l = find(LEATHERS, state.leather);
+  document.getElementById('name').textContent = 'The ' + c.t + ' ' + l.t;
+  document.getElementById('spec').textContent = find(FITS, state.fit).t + ' fit · ' + find(METALS, state.metal).t + ' hardware · ' + find(LININGS, state.lining).t + ' lining';
+}
+function go(i){
+  cur = Math.max(0, Math.min(STEPS.length - 1, i));
+  if (STEPS[cur].k === 'lining' && !view.open){ view.open = true; view.x = -24; applyView(); }
+  else if (STEPS[cur].k !== 'lining' && STEPS[cur].k !== 'review' && view.open){ view.open = false; applyView(); }
+  if (STEPS[cur].k === 'review') spin();
+  renderStep();
+  if (window.innerWidth < 980) document.getElementById('stage').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+}
+document.getElementById('prev').addEventListener('click', function(){ go(cur - 1); });
+document.getElementById('next').addEventListener('click', function(){ go(cur + 1); });
+
+build(); renderStep();
+</script>
+</body>
+</html>
