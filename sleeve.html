@@ -4,17 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Design your sleeve — Quiet Ritual</title>
-<meta name="description" content="Design your Quiet Ritual sleeve: choose the fit for your pill pack, the leather, colour, hardware, monogram and lining, and turn it all the way around.">
+<meta name="description" content="Design your Quiet Ritual sleeve: choose the fit for your pill pack, the leather, colour, hardware, monogram, lining and tracker card, and turn it all the way around.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{--ox:#5E1F35;--gold:#C9A86A;--goldtext:#8A6B2A;--rose:#DCB7B0;--ivory:#F4ECDD;--ink:#1E1B1C;--card:#FFFBF5;--line:#E4D9C7;--muted:#6F6154;
-    --leather:#5E1F35;--thread:rgba(201,168,106,.55);--lining:#E7D3AE;
+    --leather:#5E1F35;--edge:#2E0E19;--thread:rgba(201,168,106,.6);--lining:#E7D3AE;
     --metal:linear-gradient(100deg,#9C7B3C,#F1D9A0 40%,#C9A86A 60%,#8D6E33);--metal-snap:radial-gradient(circle at 35% 30%,#F3DDA8,#C9A86A 45%,#8D6E33)}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:var(--ivory)}
   body{font-family:'Jost',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
   button{font-family:inherit;cursor:pointer}
+  /* Calm, on-brand focus: a thin gold ring for keyboard users only */
+  :focus{outline:none}
+  :focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 
   /* Top bar */
   .bar{background:var(--ox)}
@@ -34,45 +37,94 @@
 
   /* Stage */
   .stagecol{position:sticky;top:20px}
-  .stage{position:relative;height:560px;margin-top:22px;border-radius:28px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;
-    background:radial-gradient(70% 60% at 50% 42%,#FFFDF8 0%,#F3EADB 60%,#E9DDC9 100%);border:1px solid var(--line)}
+  .stage{position:relative;height:560px;margin-top:22px;border-radius:28px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+    background:radial-gradient(80% 70% at 50% 38%,#FFFDF9 0%,#F5EDE0 55%,#E8DCC8 100%);border:1px solid var(--line);box-shadow:inset 0 -60px 80px -60px rgba(94,31,53,.10)}
   .stage:active{cursor:grabbing}
-  .floor{position:absolute;left:50%;top:76%;width:360px;height:60px;margin-left:-180px;border-radius:50%;background:radial-gradient(closest-side,rgba(62,18,34,.28),rgba(62,18,34,0));filter:blur(6px)}
-  .scene{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 40%}
-  .turn{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d}
+  .stage:focus-visible{outline:none;box-shadow:0 0 0 1px var(--gold),0 0 0 4px rgba(201,168,106,.22)}
+  .scene{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 42%;transform-origin:50% 53%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .floor{position:absolute;left:50%;top:53%;width:360px;height:40px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(52,16,28,.30),rgba(52,16,28,.14) 55%,rgba(52,16,28,0));filter:blur(7px)}
+  .floor::after{content:'';position:absolute;left:14%;right:14%;top:30%;bottom:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,12,22,.34),rgba(40,12,22,0));filter:blur(2px)}
+  .floor.ease{transition:width .9s cubic-bezier(.2,.7,.2,1),height .9s cubic-bezier(.2,.7,.2,1),top .9s cubic-bezier(.2,.7,.2,1)}
+  .turn{position:absolute;left:50%;top:53%;width:0;height:0;transform-style:preserve-3d}
   .turn.ease{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-  .obj,.obj *{transform-style:preserve-3d}
-  .face{position:absolute;left:0;top:0;background-color:var(--leather);backface-visibility:hidden}
-  .face::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit}
-  .lit-front::after{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%,rgba(0,0,0,.14))}
-  .lit-back::after{background:linear-gradient(200deg,rgba(255,255,255,.06),rgba(0,0,0,.22))}
-  .lit-side::after{background:linear-gradient(90deg,rgba(0,0,0,.30),rgba(0,0,0,.14))}
-  .lit-bottom::after{background:rgba(0,0,0,.38)}
-  .lit-top::after{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.06))}
-  .stitch{position:absolute;inset:7px;border:1px dashed var(--thread);border-radius:inherit;pointer-events:none}
-  .lining{background-color:var(--lining)!important;background-image:none!important}
-  .lining::after{background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.02))}
-  .snap{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--metal-snap);box-shadow:0 2px 5px rgba(0,0,0,.45);left:50%;margin-left:-10px}
-  .monogram{position:absolute;font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.14em;white-space:nowrap;line-height:1}
-  .monogram.foil{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .monogram.deboss{color:rgba(0,0,0,.30);text-shadow:0 1px 0 rgba(255,255,255,.18)}
-  .pocket{position:absolute;left:14%;right:14%;top:38%;height:3px;border-radius:2px;background:rgba(0,0,0,.45);box-shadow:0 1px 0 rgba(255,255,255,.12)}
-  .pocket::before{content:'';position:absolute;left:-10px;right:-10px;top:-14px;bottom:-40px;border:1px dashed var(--thread);border-radius:8px}
-  .card-edge{position:absolute;left:30%;right:30%;top:calc(38% - 5px);height:5px;border-radius:2px 2px 0 0;background:#24201F}
-  .card-edge::after{content:'';position:absolute;right:6px;top:1px;width:3px;height:3px;border-radius:50%;background:var(--gold)}
+  .obj,.g3{position:absolute;left:0;top:0;transform-style:preserve-3d}
+  .hinge{transition:transform .9s cubic-bezier(.3,.6,.2,1)}
 
-  /* Pill pack */
-  .pack{position:absolute;left:0;top:0;border-radius:8px;background:linear-gradient(160deg,#FBF7F0,#E3D8C6);padding:10px;display:grid;gap:5px;align-content:start;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-  .pack i{display:block;aspect-ratio:1;border-radius:50%;background:#E3A9BC;border:1px solid #D98BA6;box-shadow:inset 0 -2px 2px rgba(0,0,0,.08)}
-  .pack i.w{background:#FBF7F0;border-color:#E4D9C7}
-  .pack .ring{position:absolute;inset:0}
-  .pack .ring i{position:absolute;width:14px}
+  /* Faces: every surface is one flat plane. Children are painted onto it, so nothing can poke through. */
+  .face{position:absolute;left:0;top:0;transform-style:flat;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .lea{background-color:var(--leather)}
+  .lea::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(118deg,rgba(255,250,240,.16),rgba(255,250,240,0) 36%,rgba(0,0,0,0) 64%,rgba(0,0,0,.10))}
+  .lin{background-color:var(--lining)}
+  .lin::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.08))}
+  .lin.deep::after{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.42) 55%,rgba(0,0,0,.6))}
+  /* Live lighting: one overlay per face, set from the face's angle to the light */
+  .sh{position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;pointer-events:none;transition:opacity .9s cubic-bezier(.2,.7,.2,1),background-color .3s}
+  .obj.live .sh{transition:none}
+  /* Edge paint: the glossy, darker line hand-painted along cut leather edges */
+  .edge-all{box-shadow:inset 0 0 0 1.6px var(--edge),inset 0 0 0 2.6px rgba(255,255,255,.07)}
+  .edge-top{box-shadow:inset 1.6px 1.6px 0 var(--edge),inset -1.6px 0 0 var(--edge),inset 0 2.8px 0 rgba(255,255,255,.07)}
+  .edge-sides{box-shadow:inset 1.6px 0 0 var(--edge),inset -1.6px 0 0 var(--edge)}
+  .rim{background-color:var(--edge)}
+  .rim::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.22) 50%,rgba(255,255,255,.08))}
+
+  /* Saddle stitching */
+  .st{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+  .st path,.st circle{fill:none;stroke-width:1.15;stroke-dasharray:3.6 2.4;stroke-linecap:round}
+  .st .s1{stroke:rgba(0,0,0,.38);transform:translate(.45px,.75px)}
+  .st .s2{stroke:var(--thread)}
+  .fshadow{position:absolute;left:0;right:0;height:16px;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,0));pointer-events:none;transition:opacity .5s}
+  .obj.open .fshadow{opacity:0;transition-delay:0s}
+
+  /* Hardware */
+  .snap{position:absolute;width:22px;height:22px;border-radius:50%;left:50%;margin-left:-11px;background:var(--metal-snap);
+    box-shadow:0 2px 2.5px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.6),inset 0 -2px 3px rgba(0,0,0,.28)}
+  .snap::before{content:'';position:absolute;inset:4.5px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.20),0 0 0 1px rgba(255,255,255,.32)}
+  .snap::after{content:'';position:absolute;left:5px;top:4px;width:7px;height:4px;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(.7px);transform:rotate(-28deg)}
+  .clasp{background:var(--metal);border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 1px rgba(0,0,0,.35)}
+  .monogram{position:absolute;font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.14em;white-space:nowrap;line-height:1}
+  .monogram.foil{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .5px 0 rgba(0,0,0,.35))}
+  .monogram.deboss{color:rgba(0,0,0,.28);text-shadow:0 1px 0 rgba(255,255,255,.16),0 -.5px 0 rgba(0,0,0,.25)}
+  .slit{position:absolute;height:3px;border-radius:2px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.7));box-shadow:0 1px 0 rgba(255,255,255,.08)}
+
+  /* The tracker card */
+  .tcard{border-radius:7px;background:linear-gradient(168deg,#302A2B,#1B1819 55%,#141112);box-shadow:inset 0 0 0 1px rgba(201,168,106,.35);transition:transform 1.3s cubic-bezier(.3,.6,.2,1),opacity .6s}
+  .tcard .tc-edge{position:absolute;left:0;right:0;top:0;height:2px;background:var(--metal)}
+  .tcard .tc-sig{position:absolute;left:10px;top:4px}
+  .tcard .tc-mono{position:absolute;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.16em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tcard .tc-dot{position:absolute;right:10px;top:4px;width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 4px rgba(201,168,106,.8)}
+  .tcard .tc-name{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:6px;letter-spacing:.42em;text-transform:uppercase;color:rgba(201,168,106,.55)}
+
+  /* Pill pack: domed tablets in clear blisters on a printed card, foil behind */
+  .pk{background:linear-gradient(170deg,#FCF9F3,#EFE6D7);border-radius:6px;padding:9px 11px 10px;box-shadow:inset 0 0 0 1px rgba(120,100,80,.12)}
+  .pkhead{display:flex;align-items:center;gap:6px;height:12px;margin-bottom:3px;font-size:6.5px;letter-spacing:.3em;text-transform:uppercase;color:#9C8A76}
+  .pkhead b{flex:1;height:1px;background:linear-gradient(90deg,#CDBCA5,rgba(205,188,165,0))}
+  .blis{display:grid;gap:2px}
+  .blis i{position:relative;display:block;aspect-ratio:1}
+  .blis i::before{content:'';position:absolute;inset:7%;border-radius:50%;z-index:2;
+    background:radial-gradient(circle at 31% 27%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,0) 15%),radial-gradient(circle,rgba(255,255,255,0) 60%,rgba(255,255,255,.6) 69%,rgba(130,115,100,.30) 75%,rgba(255,255,255,0) 79%);
+    box-shadow:0 0 0 1px rgba(160,140,115,.16),0 1px 2px rgba(80,60,40,.14)}
+  .blis i::after{content:'';position:absolute;inset:21%;border-radius:50%;z-index:1;
+    background:radial-gradient(circle at 36% 30%,#FFF2F6 0,#F2C3D1 20%,#E3A9BC 48%,#CC8DA3 88%,#BD7E94 100%);box-shadow:0 1.5px 1.5px rgba(95,40,58,.35),inset 0 -1px 1px rgba(120,45,70,.18)}
+  .blis i.w::after{background:radial-gradient(circle at 36% 30%,#FFFFFF 0,#FBF7F0 38%,#EAE1D2 82%,#DCD1BF 100%);box-shadow:0 1.5px 1.5px rgba(80,65,50,.30),inset 0 -1px 1px rgba(110,95,75,.15)}
+  .foil{background:linear-gradient(118deg,#C7C2BA,#F4F2EE 26%,#B9B4AC 48%,#EDEAE5 70%,#C0BBB3);border-radius:6px;padding:9px 11px 10px}
+  .foil .pkhead{color:#8F8A82}
+  .foil .blis i::after{display:none}
+  .foil .blis i::before{inset:10%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.55),rgba(0,0,0,.06) 70%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),0 0 0 1px rgba(255,255,255,.4)}
+  .dial{position:absolute;border-radius:50%;background:radial-gradient(circle,#FBF7F0 0,#F0E8DA 70%,#E4D8C5 100%);box-shadow:0 0 0 1px rgba(120,100,80,.18),0 2px 6px rgba(0,0,0,.18)}
+  .dial i{position:absolute}
+  .knob{position:absolute;border-radius:50%;background:var(--metal-snap);box-shadow:0 1px 2px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.6);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:10px;letter-spacing:.12em;color:rgba(0,0,0,.35)}
 
   /* View controls */
   .views{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px}
-  .views button{border:1px solid rgba(94,31,53,.25);background:rgba(255,251,245,.85);backdrop-filter:blur(6px);color:var(--ox);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;border-radius:999px;min-height:40px}
+  .views button{border:1px solid rgba(94,31,53,.22);background:rgba(255,251,245,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ox);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;border-radius:999px;min-height:40px;transition:background .2s,color .2s}
   .views button:hover,.views button.on{background:var(--ox);color:#F6EBDD;border-color:var(--ox)}
-  .hint{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldtext);opacity:.85;pointer-events:none}
+  .hint{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldtext);opacity:.85;pointer-events:none;transition:opacity .4s}
+  .tag{position:absolute;top:14px;left:50%;transform:translate(-50%,-6px);display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(30,27,28,.86);color:#EADBC2;font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+  .tag.on{opacity:1;transform:translate(-50%,0)}
+  .tag i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(201,168,106,.25)}
   .caption{display:flex;justify-content:space-between;gap:16px;margin-top:16px;color:var(--muted);font-size:14px}
   .caption strong{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px;color:var(--ox);display:block}
 
@@ -104,8 +156,11 @@
   .field{margin-top:22px}
   .field label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--goldtext);margin-bottom:8px}
   .field input{width:100%;font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.2em;text-transform:uppercase;color:var(--ox);background:#FFFDF9;border:1px solid var(--line);border-radius:14px;padding:10px 16px}
-  .field input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .field input:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
   .field small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+  .how{margin-top:20px;padding:16px 18px;border-radius:18px;background:#F8F0E2;border:1px solid #EADDC6;display:grid;gap:10px}
+  .how div{display:flex;gap:12px;font-size:13px;line-height:1.55;color:var(--muted)}
+  .how b{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13px;color:var(--goldtext)}
   .nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
   .btn{border:none;border-radius:999px;padding:15px 28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;min-height:48px}
   .btn.primary{background:var(--ox);color:#F6EBDD}
@@ -129,17 +184,22 @@
   @media (max-width:980px){
     .wrap{grid-template-columns:1fr;gap:26px;padding-top:28px}
     .stagecol{position:static}
-    .stage{height:420px}
+    .stage{height:440px}
     .opts.four{grid-template-columns:repeat(4,1fr)}
   }
   @media (max-width:520px){
     .bar .in{padding:0 18px}.logo b{display:none}
     .wrap{padding:22px 16px 50px}
-    .stage{height:360px;border-radius:22px}
+    .stage{height:380px;border-radius:22px}
     .panel{padding:22px;border-radius:22px}
     .opts.two{grid-template-columns:1fr}
     .opts.four{grid-template-columns:repeat(2,1fr)}
-    .views button{padding:9px 12px;letter-spacing:.12em}
+    .views{gap:6px;bottom:12px}
+    .views button{padding:9px 11px;letter-spacing:.12em;font-size:10px}
+    .tag{font-size:10px;letter-spacing:.12em;padding:7px 13px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .scene,.turn.ease,.hinge,.g3,.tcard,.sh,.floor.ease,.fshadow,.tag{transition:none!important}
   }
 </style>
 </head>
@@ -156,8 +216,8 @@
     <h1>Made for your pack, <em>in your colours.</em></h1>
     <div class="stage" id="stage">
       <div class="hint" id="hint">Drag to turn</div>
-      <div class="floor"></div>
-      <div class="scene"><div class="turn ease" id="turn"><div class="obj" id="obj"></div></div></div>
+      <div class="tag" id="tag" aria-hidden="true"><i></i><span id="tagtext">Tracker card · hidden slot</span></div>
+      <div class="scene"><div class="floor" id="floor"></div><div class="turn ease" id="turn"><div class="obj" id="obj"></div></div></div>
       <div class="views" role="group" aria-label="View">
         <button data-view="front">Front</button>
         <button data-view="side">Side</button>
@@ -188,7 +248,7 @@ var PX = 26; // pixels per centimetre in the 3D view
 var FITS = [
   {id:'classic', t:'Classic', d:'For 21-, 24- and 28-day blister cards and the minipill. The most common pack.', sz:'Fits packs up to about 10 × 8 cm', w:11.5, h:8.6, depth:1.3, cols:7, rows:4},
   {id:'slim', t:'Slim', d:'For narrow, strip-style cards.', sz:'Fits packs about 6 × 12 cm', w:7.2, h:13, depth:1.2, cols:4, rows:7},
-  {id:'extended', t:'Extended', d:'Deeper, with room for a 91-day extended-cycle pack.', sz:'Classic size, twice as deep', w:11.5, h:8.6, depth:2.4, cols:7, rows:4},
+  {id:'extended', t:'Extended', d:'Deeper, with room for a 91-day extended-cycle pack.', sz:'Classic size, twice as deep', w:11.5, h:8.6, depth:2.4, cols:7, rows:4, stack:3},
   {id:'compact', t:'Compact', d:'Round, for dial and compact-style dispensers. A nod to the first pill compact of 1963.', sz:'About 9.5 cm round', w:9.5, h:9.5, depth:2, round:true}
 ];
 var LEATHERS = [
@@ -227,6 +287,10 @@ var LININGS = [
   {id:'ivory', t:'Ivory', hex:'#F4ECDD'},
   {id:'noir', t:'Noir', hex:'#2A2526'}
 ];
+var TRACKERS = [
+  {id:'1', t:'Add the tracker card', d:'A slim card slides into the hidden slot on the back, so the Quiet Ritual app can always find your pack.'},
+  {id:'0', t:'Sleeve only', d:'The hidden slot stays, so you can add a tracker card any time.'}
+];
 var PRESETS = [
   {t:'The Signature', s:{fit:'classic', leather:'fluted', colour:'oxblood', metal:'gold', mono:'foil', lining:'champagne'}},
   {t:'Noir Quilted', s:{fit:'classic', leather:'quilted', colour:'noir', metal:'gunmetal', mono:'deboss', lining:'noir'}},
@@ -238,23 +302,23 @@ var PRESETS = [
 function svgUrl(svg){ return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'; }
 var CROC = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="72"><g fill="rgba(255,255,255,.04)" stroke="rgba(0,0,0,.15)" stroke-width="1"><path d="M2 3h20q4 0 4 4v8q0 4-4 4H2q-4 0-4-4V7q0-4 4-4z"/><path d="M31 2h15q5 0 5 5v9q0 4-5 4H31q-4 0-4-4V7q0-5 4-5z"/><path d="M56 3h12q4 0 4 4v9q0 3-4 3H56q-3 0-3-3V7q0-4 3-4z"/><path d="M77 2h17q4 0 4 5v8q0 5-4 5H77q-3 0-3-5V7q0-5 3-5z"/><path d="M-7 25h18q4 0 4 4v9q0 4-4 4H-7q-4 0-4-4v-9q0-4 4-4z"/><path d="M20 24h22q4 0 4 5v9q0 4-4 4H20q-4 0-4-4v-9q0-5 4-5z"/><path d="M51 25h14q4 0 4 4v8q0 5-4 5H51q-4 0-4-5v-8q0-4 4-4z"/><path d="M74 25h20q4 0 4 4v9q0 4-4 4H74q-4 0-4-4v-9q0-4 4-4z"/><path d="M3 48h14q4 0 4 4v13q0 4-4 4H3q-4 0-4-4V52q0-4 4-4z"/><path d="M26 47h18q4 0 4 5v12q0 5-4 5H26q-4 0-4-5V52q0-5 4-5z"/><path d="M53 48h11q4 0 4 4v13q0 3-4 3H53q-4 0-4-3V52q0-4 4-4z"/><path d="M73 48h19q4 0 4 4v12q0 5-4 5H73q-3 0-3-5V52q0-4 3-4z"/></g></svg>');
 var PEBBLE = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05"/></filter><rect width="140" height="140" filter="url(#n)" opacity=".55"/></svg>');
-var WEAVE = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"><g stroke="rgba(0,0,0,.26)" stroke-width="1"><path d="M0 .5h14M0 4.5h14M0 9h14M0 13.5h14M14.5 14v14M19 14v14M23.5 14v14M27.5 14v14"/></g><g stroke="rgba(255,255,255,.07)" stroke-width="1"><path d="M0 2.5h14M0 7h14M0 11.5h14M16.5 14v14M21 14v14M25.5 14v14"/></g><g stroke="rgba(0,0,0,.26)" stroke-width="1"><path d="M14.5 0v14M19 0v14M23.5 0v14M27.5 0v14M0 14.5h14M0 19h14M0 23.5h14M0 27.5h14" transform="translate(0 0)" opacity="0"/></g><path d="M14 0h14v14H14z" fill="rgba(0,0,0,.08)"/><path d="M14.5 0v14M19 0v14M23.5 0v14" stroke="rgba(0,0,0,.26)"/><path d="M0 14h14v14H0z" fill="rgba(0,0,0,.08)"/><path d="M0 14.5h14M0 19h14M0 23.5h14" stroke="rgba(0,0,0,.26)"/></svg>');
+var WEAVE = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"><path d="M14 0h14v14H14z" fill="rgba(0,0,0,.08)"/><path d="M0 14h14v14H0z" fill="rgba(0,0,0,.08)"/><g stroke="rgba(0,0,0,.26)" stroke-width="1"><path d="M0 .5h14M0 4.5h14M0 9h14M0 13.5h14M14.5 14v14M19 14v14M23.5 14v14M27.5 14v14M14.5 0v14M19 0v14M23.5 0v14M0 14.5h14M0 19h14M0 23.5h14"/></g><g stroke="rgba(255,255,255,.07)" stroke-width="1"><path d="M0 2.5h14M0 7h14M0 11.5h14M16.5 14v14M21 14v14M25.5 14v14"/></g></svg>');
 var TEXTURES = {
-  smooth: {img:'linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,0) 50%,rgba(0,0,0,.10))'},
+  smooth: {img:'radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.08),rgba(255,255,255,0) 60%)'},
   fluted: {img:'linear-gradient(90deg,rgba(0,0,0,.26) 0 1.5px,rgba(255,255,255,.07) 1.5px 3px,transparent 3px)', size:'14px 100%'},
   quilted: {img:'repeating-linear-gradient(45deg,transparent 0 21px,rgba(0,0,0,.24) 21px 22.5px,rgba(255,255,255,.09) 22.5px 23.5px),repeating-linear-gradient(-45deg,transparent 0 21px,rgba(0,0,0,.24) 21px 22.5px,rgba(255,255,255,.09) 22.5px 23.5px)'},
   croc: {img:CROC, size:'96px 72px'},
   pebbled: {img:PEBBLE, size:'140px 140px'},
-  crosshatch: {img:'repeating-linear-gradient(45deg,rgba(0,0,0,.09) 0 1px,transparent 1px 2.5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 2.5px),linear-gradient(135deg,rgba(255,255,255,.08),rgba(0,0,0,.06))'},
+  crosshatch: {img:'repeating-linear-gradient(45deg,rgba(0,0,0,.09) 0 1px,transparent 1px 2.5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 2.5px)'},
   woven: {img:WEAVE, size:'28px 28px'}
 };
 
 /* ---------- State (kept in the link, so a design can be shared) ---------- */
-var DEFAULT = {fit:'classic', leather:'fluted', colour:'oxblood', metal:'gold', mono:'foil', initials:'QR', lining:'champagne'};
+var DEFAULT = {fit:'classic', leather:'fluted', colour:'oxblood', metal:'gold', mono:'foil', initials:'QR', lining:'champagne', tracker:'1'};
 var state = Object.assign({}, DEFAULT);
 (function readHash(){
   var q = new URLSearchParams(location.hash.slice(1));
-  var lists = {fit:FITS, leather:LEATHERS, colour:COLOURS, metal:METALS, mono:MONOS, lining:LININGS};
+  var lists = {fit:FITS, leather:LEATHERS, colour:COLOURS, metal:METALS, mono:MONOS, lining:LININGS, tracker:TRACKERS};
   Object.keys(lists).forEach(function(k){ var v = q.get(k); if (v && lists[k].some(function(o){ return o.id === v; })) state[k] = v; });
   var i = q.get('initials'); if (i !== null) state.initials = clean(i);
 })();
@@ -264,7 +328,9 @@ function saveHash(){ history.replaceState(null, '', '#' + new URLSearchParams(st
 
 /* ---------- 3D sleeve ---------- */
 var view = {x:-14, y:-30, open:false};
-var turn = document.getElementById('turn'), obj = document.getElementById('obj');
+var turn = document.getElementById('turn'), obj = document.getElementById('obj'), floorEl = document.getElementById('floor');
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var geo = {}; // sizes of the current build, used by the shadow, the scale and the tracker card
 
 function el(cls, css, parent, html){
   var e = document.createElement('div'); e.className = cls;
@@ -272,12 +338,16 @@ function el(cls, css, parent, html){
   if (html) e.innerHTML = html;
   (parent || obj).appendChild(e); return e;
 }
-// A flat panel of w x h, centred on the origin, then moved with `tf`.
-function panel(cls, w, h, tf, parent){
-  return el('face ' + cls, {width:w + 'px', height:h + 'px', marginLeft:(-w/2) + 'px', marginTop:(-h/2) + 'px', transform:tf}, parent);
+// A 3D group: only these keep their children in 3D.
+function group(tf, parent){ var g = el('g3', tf ? {transform:tf} : null, parent); return g; }
+// A flat face of w x h, centred on its origin, then moved with `tf`.
+function face(cls, w, h, tf, parent, css){
+  var f = el('face ' + cls, Object.assign({width:w + 'px', height:h + 'px', marginLeft:(-w/2) + 'px', marginTop:(-h/2) + 'px', transform:tf}, css || {}), parent);
+  return f;
 }
 function leather(e){
   var tx = TEXTURES[state.leather];
+  e.classList.add('lea');
   e.style.backgroundImage = tx.img; e.style.backgroundSize = tx.size || 'auto';
   return e;
 }
@@ -286,126 +356,265 @@ function monogramEl(parent, size, css){
   var m = el('monogram ' + state.mono, Object.assign({fontSize:size + 'px'}, css), parent);
   m.textContent = state.initials;
 }
-function pills(fit){
+// Saddle stitching drawn as SVG: a darker line for the needle holes, then the thread.
+function stitch(parent, w, h, shape){
+  var s = '<svg class="st" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">';
+  s += '<' + shape + ' class="s1"/><' + shape + ' class="s2"/></svg>';
+  parent.insertAdjacentHTML('beforeend', s);
+}
+function pathU(w, h, i, r, top){ // left side, rounded bottom, right side
+  top = top || 0;
+  return 'path d="M' + i + ' ' + top + 'V' + (h - i - r) + 'A' + r + ' ' + r + ' 0 0 0 ' + (i + r) + ' ' + (h - i) + 'H' + (w - i - r) + 'A' + r + ' ' + r + ' 0 0 0 ' + (w - i) + ' ' + (h - i - r) + 'V' + top + '"';
+}
+function pathHem(w, h, i){ return 'path d="M' + i + ' ' + h + 'V' + i + 'H' + (w - i) + 'V' + h + '"'; }
+function pathSides(w, h, i){ return 'path d="M' + i + ' 0V' + h + 'M' + (w - i) + ' 0V' + h + '"'; }
+function pills(n, cols){
   var p = '';
-  var n = fit.cols * fit.rows;
   for (var i = 1; i <= n; i++) p += '<i class="' + (i > n - 7 ? 'w' : '') + '"></i>';
-  return p;
+  return '<div class="blis" style="grid-template-columns:repeat(' + cols + ',1fr)">' + p + '</div>';
+}
+function signal(){
+  return '<svg class="tc-sig" width="14" height="8" viewBox="0 0 14 8"><g fill="none" stroke="#C9A86A" stroke-width=".9" stroke-linecap="round"><path d="M5.5 6.2a2 2 0 0 1 3 0" opacity=".95"/><path d="M3.8 4.6a4.4 4.4 0 0 1 6.4 0" opacity=".7"/><path d="M2 3a7 7 0 0 1 10 0" opacity=".45"/></g></svg>';
 }
 
 function build(){
   var fit = find(FITS, state.fit), colour = find(COLOURS, state.colour), metal = find(METALS, state.metal);
   var root = document.documentElement.style;
   root.setProperty('--leather', colour.hex);
+  root.setProperty('--edge', 'color-mix(in srgb, ' + colour.hex + ' ' + (colour.light ? '62%' : '48%') + ', #14080C)');
   root.setProperty('--thread', metal.thread);
   root.setProperty('--lining', find(LININGS, state.lining).hex);
   root.setProperty('--metal', metal.foil);
   root.setProperty('--metal-snap', metal.snap);
   obj.innerHTML = '';
   if (fit.round) buildCompact(fit); else buildSleeve(fit);
+  buildTracker();
+  lastOpen = null;
+  // Every face gets a lighting overlay and remembers its chain of 3D parents.
+  faces = [].slice.call(obj.querySelectorAll('.face')).map(function(f){
+    var sh = document.createElement('div'); sh.className = 'sh'; f.appendChild(sh);
+    var chain = [], e = f; while (e && e !== obj){ chain.push(e); e = e.parentNode; }
+    return {sh:sh, chain:chain, k:f.classList.contains('lin') ? .75 : f.classList.contains('lea') || f.classList.contains('rim') ? (colour.light ? .68 : 1) : f.classList.contains('tcard') ? .6 : .3};
+  });
   fitToStage();
   applyView();
 }
 
-// Shrink the sleeve on small screens so the open pack and the view buttons never overlap it.
+// Rectangular sleeve: one piece of leather folded at the bottom, with side gussets.
+// The flap is hinged on the top back edge; open, it stands up and folds back, behind the pack.
+function buildSleeve(fit){
+  var W = fit.w * PX, H = fit.h * PX, D = fit.depth * PX, r = D / 2, F = Math.min(H * 0.36, 96), L = 2.5;
+  var bodyH = H - r;              // front and back panels end where the folded bottom begins
+  var cy = -H/2 + bodyH/2;
+  geo = {W:W, H:H, D:D, F:F};
+
+  // Outside
+  var front = leather(face('edge-top', W, bodyH, 'translate3d(0,' + cy + 'px,' + r + 'px)'));
+  stitch(front, W, bodyH, pathHem(W, bodyH + 2, 6));
+  el('fshadow', {top:(F - 3) + 'px'}, front);
+  monogramEl(front, Math.round(Math.min(H * 0.15, W * 0.17)), {right:'24px', bottom:'16px'});
+  var back = leather(face('edge-top', W, bodyH, 'translate3d(0,' + cy + 'px,' + (-r) + 'px) rotateY(180deg)'));
+  stitch(back, W, bodyH, pathHem(W, bodyH + 2, 6));
+  geo.back = back; geo.backTop = -H/2; geo.backBottom = -H/2 + bodyH;
+  [1, -1].forEach(function(s){
+    var g = leather(face('', D, H, 'translate3d(' + (s * W/2) + 'px,0,0) rotateY(' + (s * 90) + 'deg)', null, {borderRadius:'0 0 ' + r + 'px ' + r + 'px'}));
+    g.style.boxShadow = 'inset 0 1.6px 0 var(--edge)';
+  });
+  // The folded bottom: a half-round of narrow strips
+  var N = Math.max(5, Math.round(D / 6)), seg = Math.PI * r / N + 0.8;
+  for (var i = 0; i < N; i++){
+    var phi = (i + 0.5) * 180 / N;
+    var b = leather(face('', W, seg, 'translate3d(0,' + (H/2 - r) + 'px,0) rotateX(' + (-phi) + 'deg) translateZ(' + r + 'px)'));
+    stitch(b, W, seg, pathSides(W, seg, 6));
+  }
+  // Leather thickness along the opening
+  face('rim', W, L, 'translate3d(0,' + (-H/2) + 'px,' + (r - L/2) + 'px) rotateX(90deg)');
+  face('rim', W, L, 'translate3d(0,' + (-H/2) + 'px,' + (-r + L/2) + 'px) rotateX(90deg)');
+  face('rim', L, D, 'translate3d(' + (W/2 - L/2) + 'px,' + (-H/2) + 'px,0) rotateX(90deg)');
+  face('rim', L, D, 'translate3d(' + (-W/2 + L/2) + 'px,' + (-H/2) + 'px,0) rotateX(90deg)');
+  // Lining, seen when you look into the open sleeve
+  face('lin deep', W - 2*L, bodyH, 'translate3d(0,' + cy + 'px,' + (r - L) + 'px) rotateY(180deg)');
+  face('lin deep', W - 2*L, bodyH, 'translate3d(0,' + cy + 'px,' + (-r + L) + 'px)');
+  face('lin deep', D - 2*L, bodyH, 'translate3d(' + (W/2 - L) + 'px,' + cy + 'px,0) rotateY(-90deg)');
+  face('lin deep', D - 2*L, bodyH, 'translate3d(' + (-W/2 + L) + 'px,' + cy + 'px,0) rotateY(90deg)');
+
+  // The pill pack(s). The front card rises a third of the way out when the sleeve opens.
+  var pw = W - 24, ph = H - 26, n = fit.cols * fit.rows, stack = fit.stack || 1;
+  var gap = stack > 1 ? (D - 2*L - 10) / (stack - 1) : 0;
+  for (var c = 0; c < stack; c++){
+    var z = stack > 1 ? (D/2 - L - 5) - c * gap : 0;
+    var holder = group('translate3d(0,2px,' + z + 'px)');
+    if (c === 0){ holder.id = 'pack'; holder.dataset.base = holder.style.transform; holder.dataset.raise = Math.round(Math.min(H * 0.36, 96)); }
+    face('pk', pw, ph, 'translateZ(.6px)', holder, null).innerHTML = '<div class="pkhead"><span>Start</span><b></b></div>' + pills(n, fit.cols);
+    face('foil', pw, ph, 'translateZ(-.6px) rotateY(180deg)', holder).innerHTML = '<div class="pkhead"><span>&nbsp;</span><b></b></div>' + pills(n, fit.cols);
+  }
+
+  // Flap, in two hinged parts: the top that crosses the opening, and the front that hangs down.
+  var h1 = group('', obj); h1.id = 'hinge'; h1.className = 'g3 hinge';
+  h1.dataset.base = 'translate3d(0,' + (-H/2 - 1) + 'px,' + (-r) + 'px)'; h1.dataset.open = 90;
+  var TD = D + 2.5;
+  leather(face('edge-sides', W, TD, 'translate3d(0,-.3px,' + (TD/2) + 'px) rotateX(90deg)', h1));
+  face('lin', W, TD, 'translate3d(0,.3px,' + (TD/2) + 'px) rotateX(-90deg)', h1);
+  var h2 = group('', h1); h2.id = 'hinge2'; h2.className = 'g3 hinge';
+  h2.dataset.base = 'translateZ(' + TD + 'px)'; h2.dataset.open = 112;
+  var R = Math.min(16, F * 0.22);
+  var flap = leather(face('edge-all', W + 2, F, 'translate3d(0,' + (F/2) + 'px,.3px)', h2, {borderRadius:'0 0 ' + R + 'px ' + R + 'px'}));
+  stitch(flap, W + 2, F, pathU(W + 2, F, 6, Math.max(2, R - 6)));
+  el('snap', {bottom:'11px'}, flap);
+  var flapIn = face('lin', W + 2, F, 'translate3d(0,' + (F/2) + 'px,-.3px) rotateY(180deg)', h2, {borderRadius:'0 0 ' + R + 'px ' + R + 'px'});
+  flapIn.style.boxShadow = 'inset 0 0 0 3px var(--leather), inset 0 0 0 4px var(--edge)';
+
+  // Hidden slot on the back: an outer pocket, a little proud of the back panel.
+  var cw = fit.w > fit.h ? 8.5 * PX : 5.4 * PX, ch = fit.w > fit.h ? 5.4 * PX : 8.5 * PX;
+  var pocketBottom = geo.backBottom - 5, cardBottom = pocketBottom - 7, cardTop = cardBottom - ch, peek = 13, slotY = cardTop + peek;
+  var pwid = cw + 24, phgt = pocketBottom - slotY;
+  var pocket = leather(face('edge-top', pwid, phgt, 'translate3d(0,' + (slotY + phgt/2) + 'px,' + (-r - 3) + 'px) rotateY(180deg)', null, {borderRadius:'0 0 10px 10px'}));
+  stitch(pocket, pwid, phgt, pathU(pwid, phgt, 5, 5));
+  el('slit', {left:((W - pwid)/2 + 4) + 'px', width:(pwid - 8) + 'px', top:(slotY - geo.backTop - 2) + 'px'}, back);
+  geo.card = {w:cw, h:ch, cy:cardTop + ch/2, z:-r - 1.5};
+}
+
+// Round compact: a base and a lid, each a short leather drum. The lid hinges open at the top.
+function buildCompact(fit){
+  var Dm = fit.w * PX, r = Dm / 2, D = fit.depth * PX, LT = 9, N = 48, seg = Math.PI * Dm / N + 1;
+  geo = {W:Dm, H:Dm, D:D, F:0};
+  var back = leather(face('edge-all', Dm, Dm, 'translateZ(' + (-D/2) + 'px) rotateY(180deg)', null, {borderRadius:'50%'}));
+  stitch(back, Dm, Dm, 'circle cx="' + r + '" cy="' + r + '" r="' + (r - 7) + '"');
+  geo.back = back; geo.backTop = -r;
+  function drum(parent, cx, cy, z0, z1){
+    var h = z1 - z0;
+    for (var i = 0; i < N; i++){
+      var a = i * 360 / N;
+      leather(face('', seg, h, 'translate3d(' + cx + 'px,' + cy + 'px,' + ((z0 + z1)/2) + 'px) rotateZ(' + a + 'deg) translateY(' + (-r + .4) + 'px) rotateX(90deg)', parent));
+    }
+  }
+  drum(obj, 0, 0, -D/2, D/2 - LT);
+  // The open base: lining, a leather lip, and the pill dial
+  var bed = face('lin', Dm, Dm, 'translateZ(' + (D/2 - LT) + 'px)', null, {borderRadius:'50%'});
+  bed.style.boxShadow = 'inset 0 0 0 5px var(--leather), inset 0 0 0 6.5px var(--edge), inset 0 0 14px 6px rgba(0,0,0,.25)';
+  var dd = Dm - 34, dial = el('dial', {width:dd + 'px', height:dd + 'px', left:'17px', top:'17px'}, bed);
+  var rr = dd / 2 - 17, cell = 26, blis = '<div class="blis" style="position:absolute;inset:0;display:block">';
+  for (var k = 0; k < 28; k++){
+    var t = (k / 28) * Math.PI * 2 - Math.PI / 2;
+    blis += '<i class="' + (k >= 21 ? 'w' : '') + '" style="position:absolute;width:' + cell + 'px;left:' + (dd/2 + rr * Math.cos(t) - cell/2) + 'px;top:' + (dd/2 + rr * Math.sin(t) - cell/2) + 'px"></i>';
+  }
+  dial.innerHTML = blis + '</div>';
+  el('knob', {width:'40px', height:'40px', left:(dd/2 - 20) + 'px', top:(dd/2 - 20) + 'px'}, dial, 'QR');
+
+  // Lid
+  var h1 = group('', obj); h1.id = 'hinge'; h1.className = 'g3 hinge';
+  h1.dataset.base = 'translate3d(0,' + (-r) + 'px,' + (D/2 - LT) + 'px)'; h1.dataset.open = 192;
+  drum(h1, 0, r, 0, LT);
+  var lid = leather(face('edge-all', Dm, Dm, 'translate3d(0,' + r + 'px,' + LT + 'px)', h1, {borderRadius:'50%'}));
+  stitch(lid, Dm, Dm, 'circle cx="' + r + '" cy="' + r + '" r="' + (r - 8) + '"');
+  monogramEl(lid, Math.round(Dm * 0.15), {left:0, right:0, top:'50%', textAlign:'center', marginTop:(-Dm * 0.075) + 'px'});
+  var lidIn = face('lin', Dm, Dm, 'translate3d(0,' + r + 'px,.6px) rotateX(180deg)', h1, {borderRadius:'50%'});
+  lidIn.style.boxShadow = 'inset 0 0 0 5px var(--leather), inset 0 0 0 6.5px var(--edge), inset 0 0 18px 4px rgba(0,0,0,.12)';
+  monogramEl(lidIn, Math.round(Dm * 0.08), {left:0, right:0, top:'50%', textAlign:'center', marginTop:(-Dm * 0.04) + 'px', opacity:.8});
+  face('clasp', 30, 10, 'translate3d(0,' + (Dm + 1) + 'px,' + (LT + .8) + 'px)', h1);
+
+  // Hidden slot on the back: a pocket across the lower half of the disc.
+  var cw = Dm * 0.6, ch = Dm * 0.38, slotY = 0, cardTop = slotY - 11;
+  var pd = Dm - 8, clipTop = pd/2 + slotY;
+  var pocket = leather(face('', pd, pd, 'translateZ(' + (-D/2 - 3) + 'px) rotateY(180deg)', null, {borderRadius:'50%', clipPath:'inset(' + clipTop + 'px 0 0 0)'}));
+  stitch(pocket, pd, pd, 'circle cx="' + (pd/2) + '" cy="' + (pd/2) + '" r="' + (pd/2 - 6) + '"');
+  el('', {position:'absolute', left:0, right:0, top:clipTop + 'px', height:'2px', background:'var(--edge)'}, pocket);
+  var half = Math.sqrt(Math.max(0, (pd/2) * (pd/2) - slotY * slotY));
+  el('slit', {left:(r - half + 8) + 'px', width:(2 * half - 16) + 'px', top:(r + slotY - 2) + 'px'}, back);
+  geo.card = {w:cw, h:ch, cy:cardTop + ch/2, z:-D/2 - 1.5};
+}
+
+// The tracker card: ink and champagne, in the hidden slot with just its top edge showing.
+function buildTracker(){
+  var c = geo.card;
+  var card = face('tcard', c.w, c.h, '', null);
+  card.id = 'tcard';
+  card.innerHTML = '<div class="tc-edge"></div>' + signal() + '<div class="tc-dot"></div><div class="tc-mono" style="top:' + (c.h * 0.36) + 'px;font-size:' + Math.round(c.h * 0.2) + 'px">QR</div><div class="tc-name">Quiet Ritual</div>';
+  placeCard(state.tracker === '1' ? 'in' : 'gone', false);
+}
+function placeCard(pos, animate, delay){
+  var card = document.getElementById('tcard'), c = geo.card; if (!card) return;
+  var off = pos === 'in' ? 0 : pos === 'out' ? -c.h * 0.8 : -c.h * 1.15;
+  card.style.transition = animate && !reduce ? '' : 'none';
+  card.style.transitionDelay = animate && delay ? delay + 's' : '0s';
+  card.style.transform = 'translate3d(0,' + (c.cy + off) + 'px,' + c.z + 'px) rotateY(180deg)';
+  card.style.opacity = pos === 'gone' ? 0 : 1;
+  card.style.visibility = pos === 'gone' && !animate ? 'hidden' : 'visible';
+}
+// Slide the card into its slot (or out and away), turning the sleeve to show its back.
+function showTracker(animate){
+  stopSpin();
+  view.open = false; view.x = -10; view.y = Math.round((view.y - 155) / 360) * 360 + 155; applyView();
+  if (state.tracker === '1'){
+    if (animate && !reduce){
+      placeCard('out', false); document.getElementById('tcard').getBoundingClientRect();
+      placeCard('in', true, .55);
+    } else placeCard('in', false);
+  } else placeCard('gone', animate);
+  relight();
+}
+
+// Shrink the sleeve on small screens so the open flap, the pack and the view buttons never overlap.
 function fitToStage(){
   var fit = find(FITS, state.fit), st = document.getElementById('stage');
-  var sh = st.clientHeight, sw = st.clientWidth, h = (fit.round ? fit.w : fit.h) * PX, w = fit.w * PX;
-  var up = fit.round ? 0.9 * h : 1.05 * h;            // centre to top of the raised pack
-  var s = Math.min(1, (0.46 * sh - 14) / up, (0.54 * sh - 72) / (h / 2), (sw - 40) / (w * 1.15));
-  var scene = st.querySelector('.scene');
-  scene.style.transformOrigin = '50% 46%';
-  scene.style.transform = s < 1 ? 'scale(' + s.toFixed(3) + ')' : '';
+  var sh = st.clientHeight, sw = st.clientWidth, H = geo.H, W = geo.W, up;
+  if (view.open) up = fit.round ? H/2 + H * 0.98 : H/2 + geo.D + 4 + geo.F;
+  else up = Math.max(H/2 + geo.D * 0.6 + 8, geo.card ? -(geo.card.cy - geo.card.h * 1.3) : 0);
+  var down = H/2 + 30;
+  var s = Math.min(1, (0.53 * sh - 44) / (up * 1.08), (0.47 * sh - 66) / down, (sw - 40) / (W * 1.2));
+  st.querySelector('.scene').style.transform = s < 1 ? 'scale(' + s.toFixed(3) + ')' : '';
 }
 window.addEventListener('resize', function(){ if (window.__fitT) clearTimeout(window.__fitT); window.__fitT = setTimeout(fitToStage, 120); });
 
-// Rectangular sleeve: a pocket open at the top, closed by a flap with a snap.
-function buildSleeve(fit){
-  var W = fit.w * PX, H = fit.h * PX, D = fit.depth * PX, F = H * 0.36, R = '14px';
-  var front = leather(panel('lit-front', W, H, 'translateZ(' + D/2 + 'px)'));
-  front.style.borderRadius = '6px 6px ' + R + ' ' + R;
-  el('stitch', null, front);
-  monogramEl(front, Math.round(H * 0.16), {right:'22px', bottom:'18px'});
-  var back = leather(panel('lit-back', W, H, 'rotateY(180deg) translateZ(' + D/2 + 'px)'));
-  back.style.borderRadius = '6px 6px ' + R + ' ' + R;
-  el('stitch', null, back); el('card-edge', null, back); el('pocket', null, back);
-  leather(panel('lit-side', D, H, 'rotateY(90deg) translateZ(' + W/2 + 'px)')).style.borderRadius = '3px 3px 8px 8px';
-  leather(panel('lit-side', D, H, 'rotateY(-90deg) translateZ(' + W/2 + 'px)')).style.borderRadius = '3px 3px 8px 8px';
-  leather(panel('lit-bottom', W, D, 'rotateX(-90deg) translateZ(' + H/2 + 'px)')).style.borderRadius = '8px';
-  // Lined opening seen from above when the flap is open
-  panel('lining lit-top', W - 6, D - 4, 'translateY(' + (-H/2 + 2) + 'px) rotateX(90deg)');
-
-  // The pill pack inside: slides up out of the top when open
-  var pw = W - 30, ph = H - 26;
-  var pack = el('pack', {width:pw + 'px', height:ph + 'px', marginLeft:(-pw/2) + 'px', marginTop:(-ph/2) + 'px',
-    gridTemplateColumns:'repeat(' + fit.cols + ',1fr)', padding:(fit.cols > 4 ? 12 : 14) + 'px'}, obj, pills(fit));
-  pack.id = 'pack';
-
-  // Flap: hinged on the top back edge. Its top lies across the opening, its front hangs down over the front.
-  var hinge = el('', {position:'absolute', left:0, top:0}, obj); hinge.id = 'hinge';
-  hinge.dataset.base = 'translate3d(0,' + (-H/2) + 'px,' + (-D/2) + 'px)';
-  var top = el('face lit-top', {width:W + 'px', height:(D + 2) + 'px', marginLeft:(-W/2) + 'px', transformOrigin:'50% 0', transform:'rotateX(90deg)', borderRadius:'4px'}, hinge);
-  leather(top);
-  var topIn = el('face lining', {width:W + 'px', height:(D + 2) + 'px', marginLeft:(-W/2) + 'px', transformOrigin:'50% 0', transform:'rotateX(90deg) rotateY(180deg)'}, hinge);
-  var flap = el('face lit-front', {width:(W + 2) + 'px', height:F + 'px', marginLeft:(-W/2 - 1) + 'px', transform:'translateZ(' + (D + 1.5) + 'px)', borderRadius:'0 0 ' + R + ' ' + R, boxShadow:'0 6px 10px rgba(0,0,0,.22)'}, hinge);
-  leather(flap); el('stitch', null, flap);
-  el('snap', {bottom:'10px'}, flap);
-  var flapIn = el('face lining', {width:(W + 2) + 'px', height:F + 'px', marginLeft:(-W/2 - 1) + 'px', transform:'translateZ(' + (D + 1) + 'px) rotateY(180deg)', borderRadius:'0 0 ' + R + ' ' + R}, hinge);
+/* Lighting: a soft key light above and to the left. Each face is shaded by how much it turns towards it. */
+var lastOpen = null, faces = [], LIGHT = (function(){ var v = [-0.36, -0.56, 0.75], l = Math.hypot(v[0], v[1], v[2]); return v.map(function(c){ return c / l; }); })();
+function mat(e){ var t = e.style.transform; if (e._ts !== t){ e._ts = t; e._m = t ? new DOMMatrix(t) : new DOMMatrix(); } return e._m; }
+function relight(){
+  var T = new DOMMatrix('rotateX(' + view.x + 'deg) rotateY(' + view.y + 'deg)'), N0 = new DOMPoint(0, 0, 1, 0);
+  for (var i = 0; i < faces.length; i++){
+    var f = faces[i], m = T;
+    for (var j = f.chain.length - 1; j >= 0; j--) m = m.multiply(mat(f.chain[j]));
+    var n = m.transformPoint(N0), d = Math.max(0, n.x * LIGHT[0] + n.y * LIGHT[1] + n.z * LIGHT[2]);
+    if (d > 0.9){ f.sh.style.backgroundColor = '#FFF6E6'; f.sh.style.opacity = ((d - 0.9) * 1.3 * f.k).toFixed(3); }
+    else { f.sh.style.backgroundColor = '#000'; f.sh.style.opacity = (0.58 * f.k * Math.pow((0.9 - d) / 0.9, 1.35)).toFixed(3); }
+  }
 }
-
-// Round compact: two discs and a rim. The lid hinges open at the top to show a round pill dial.
-function buildCompact(fit){
-  var Dm = fit.w * PX, r = Dm / 2, D = fit.depth * PX, N = 44;
-  var back = leather(panel('lit-back', Dm, Dm, 'rotateY(180deg) translateZ(' + D/2 + 'px)'));
-  back.style.borderRadius = '50%'; el('stitch', null, back);
-  var seg = Math.PI * Dm / N + 1;
-  for (var i = 0; i < N; i++){
-    var a = i * 360 / N;
-    var s = leather(panel('lit-side', seg, D, 'rotateZ(' + a + 'deg) translateY(' + (-r + 0.5) + 'px) rotateX(90deg)'));
-    var shade = 0.12 + 0.22 * (0.5 + 0.5 * Math.cos((a - 200) * Math.PI / 180));
-    s.style.boxShadow = 'inset 0 0 0 999px rgba(0,0,0,' + shade.toFixed(2) + ')';
-  }
-  // Inner bed with the pill dial
-  var bed = panel('lining', Dm - 10, Dm - 10, 'translateZ(' + (D/2 - 3) + 'px)');
-  bed.style.borderRadius = '50%';
-  var dial = el('pack', {width:(Dm - 34) + 'px', height:(Dm - 34) + 'px', left:'12px', top:'12px', borderRadius:'50%', padding:0}, bed);
-  var ring = el('ring', null, dial);
-  var rr = (Dm - 34) / 2 - 14;
-  for (var k = 0; k < 28; k++){
-    var t = (k / 28) * Math.PI * 2 - Math.PI / 2;
-    var p = document.createElement('i'); if (k >= 21) p.className = 'w';
-    p.style.left = ((Dm - 34) / 2 + rr * Math.cos(t) - 7) + 'px';
-    p.style.top = ((Dm - 34) / 2 + rr * Math.sin(t) - 7) + 'px';
-    ring.appendChild(p);
-  }
-  // Lid hinged at the top
-  var hinge = el('', {position:'absolute', left:0, top:0}, obj); hinge.id = 'hinge';
-  hinge.dataset.base = 'translate3d(0,' + (-r) + 'px,' + (D/2) + 'px)';
-  var lid = el('face lit-front', {width:Dm + 'px', height:Dm + 'px', marginLeft:(-r) + 'px', borderRadius:'50%', transform:'translateZ(3px)', boxShadow:'0 2px 6px rgba(0,0,0,.2)'}, hinge);
-  leather(lid); el('stitch', null, lid);
-  monogramEl(lid, Math.round(Dm * 0.16), {left:0, right:0, top:'50%', textAlign:'center', marginTop:(-Dm * 0.08) + 'px'});
-  var lidIn = el('face lining', {width:Dm + 'px', height:Dm + 'px', marginLeft:(-r) + 'px', borderRadius:'50%', transform:'translateZ(1px) rotateY(180deg)'}, hinge);
-  el('snap', {bottom:'-4px', width:'16px', height:'16px', marginLeft:'-8px'}, lid);
+function placeFloor(){
+  var a = view.y * Math.PI / 180, W = geo.W, D = geo.D;
+  var w = Math.abs(W * Math.cos(a)) + Math.abs(D * Math.sin(a)), dp = Math.abs(D * Math.cos(a)) + Math.abs(W * Math.sin(a));
+  var tilt = Math.max(0.25, Math.min(1, (-view.x + 8) / 40));
+  floorEl.style.width = (w * 1.06 + 36) + 'px';
+  floorEl.style.height = (14 + dp * 0.5 * tilt) + 'px';
+  floorEl.style.top = 'calc(53% + ' + Math.round(geo.H / 2 + 30 + 10 * tilt) + 'px)';
 }
 
 function applyView(){
   turn.style.transform = 'rotateX(' + view.x + 'deg) rotateY(' + view.y + 'deg)';
-  var fit = find(FITS, state.fit), hinge = document.getElementById('hinge'), pack = document.getElementById('pack');
-  if (hinge) hinge.style.transform = hinge.dataset.base + ' rotateX(' + (view.open ? (fit.round ? 105 : 130) : 0) + 'deg)';
-  if (hinge) hinge.style.transition = 'transform .9s cubic-bezier(.2,.7,.2,1)';
-  if (pack){ pack.style.transition = 'transform .9s cubic-bezier(.2,.7,.2,1) ' + (view.open ? '.25s' : '0s');
-    pack.style.transform = view.open ? 'translateY(' + (-fit.h * PX * 0.52) + 'px)' : 'none'; }
-  document.getElementById('openBtn').textContent = view.open ? 'Close' : 'Open';
+  floorEl.classList.toggle('ease', turn.classList.contains('ease'));
+  obj.classList.toggle('open', view.open);
+  var h1 = document.getElementById('hinge'), h2 = document.getElementById('hinge2'), pack = document.getElementById('pack'), o = view.open;
+  // Opening: flap first, then the pack rises. Closing: the pack drops, then the flap closes.
+  [h1, h2].forEach(function(h){ if (!h) return;
+    h.style.transitionDelay = o || !pack ? '0s' : '.22s';
+    h.style.transform = h.dataset.base + ' rotateX(' + (o ? h.dataset.open : 0) + 'deg)';
+  });
+  if (pack){
+    pack.style.transition = o ? 'transform .8s cubic-bezier(.2,.7,.2,1) .34s' : 'transform .42s cubic-bezier(.4,0,.2,1)';
+    pack.style.transform = pack.dataset.base + (o ? ' translateY(' + (-pack.dataset.raise) + 'px)' : '');
+  }
+  document.getElementById('openBtn').textContent = o ? 'Close' : 'Open';
+  if (o !== lastOpen){ lastOpen = o; fitToStage(); }
+  placeFloor(); relight();
 }
 
 /* Turning: drag, buttons and a full 360 */
 var VIEWS = {front:{x:-6, y:0}, side:{x:-8, y:-78}, back:{x:-6, y:180}};
 var stage = document.getElementById('stage'), drag = null, spinning = null;
-var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function live(on){ obj.classList.toggle('live', on); if (on) turn.classList.remove('ease'); else turn.classList.add('ease'); }
 stage.addEventListener('pointerdown', function(e){
   if (e.target.closest('button')) return;
   stopSpin(); drag = {x:e.clientX, y:e.clientY, vx:view.x, vy:view.y};
-  turn.classList.remove('ease'); stage.setPointerCapture(e.pointerId);
+  live(true); stage.setPointerCapture(e.pointerId);
   document.getElementById('hint').style.opacity = 0;
 });
 stage.addEventListener('pointermove', function(e){
@@ -414,7 +623,7 @@ stage.addEventListener('pointermove', function(e){
   view.x = Math.max(-60, Math.min(30, drag.vx - (e.clientY - drag.y) * 0.3));
   applyView();
 });
-function endDrag(){ if (drag){ drag = null; turn.classList.add('ease'); } }
+function endDrag(){ if (drag){ drag = null; live(false); } }
 stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
 // Keyboard: arrow keys turn the sleeve
 stage.tabIndex = 0; stage.setAttribute('aria-label', 'Sleeve preview. Use the arrow keys to turn it.');
@@ -423,16 +632,16 @@ stage.addEventListener('keydown', function(e){
   if (!k) return; e.preventDefault(); stopSpin();
   view.y += k[1]; view.x = Math.max(-60, Math.min(30, view.x + k[0])); applyView();
 });
-function stopSpin(){ if (spinning){ cancelAnimationFrame(spinning); spinning = null; turn.classList.add('ease'); } }
+function stopSpin(){ if (spinning){ cancelAnimationFrame(spinning); spinning = null; live(false); } }
 function spin(){
   stopSpin();
   if (reduce){ view.y += 90; applyView(); return; }
-  turn.classList.remove('ease');
+  live(true);
   var start = performance.now(), from = view.y, x0 = view.x;
   (function step(now){
     var t = Math.min((now - start) / 7000, 1), e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
     view.y = from + 360 * e; view.x = x0 + Math.sin(t * Math.PI) * -8; applyView();
-    spinning = t < 1 ? requestAnimationFrame(step) : (turn.classList.add('ease'), null);
+    if (t < 1) spinning = requestAnimationFrame(step); else { spinning = null; live(false); }
   })(start);
 }
 document.querySelectorAll('[data-view]').forEach(function(b){
@@ -454,14 +663,21 @@ var STEPS = [
   {k:'metal', n:'Hardware', lead:'The snap, the stitching and the foil monogram follow this tone.'},
   {k:'mono', n:'Monogram', lead:'Make it yours, or keep it perfectly anonymous.'},
   {k:'lining', n:'Lining', lead:'A little colour you only see when you open it.'},
+  {k:'tracker', n:'Tracker', lead:'Every sleeve has a hidden slot on the back. Add our slim tracker card and your pack can always be found.'},
   {k:'review', n:'Your sleeve', lead:'Here is your design. Turn it around, open it, and change anything you like.'}
 ];
 var cur = 0;
+function stepIndex(k){ for (var i = 0; i < STEPS.length; i++) if (STEPS[i].k === k) return i; return 0; }
 
 function iconFor(fit){
   if (fit.round) return '<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="none" stroke="#5E1F35" stroke-width="1.4"/><circle cx="23" cy="23" r="13" fill="none" stroke="#C9A86A" stroke-dasharray="2 3"/></svg>';
   var w = fit.w * 3.6, h = fit.h * 3.6, sw = fit.depth > 2 ? 3 : 1.4;
   return '<svg width="50" height="50" viewBox="0 0 50 50"><rect x="' + (25 - w/2) + '" y="' + (25 - h/2) + '" width="' + w + '" height="' + h + '" rx="4" fill="none" stroke="#5E1F35" stroke-width="' + sw + '"/><line x1="' + (25 - w/2) + '" x2="' + (25 + w/2) + '" y1="' + (25 - h/2 + h*.36) + '" y2="' + (25 - h/2 + h*.36) + '" stroke="#C9A86A"/></svg>';
+}
+function trackerIcon(on){
+  var s = '<svg width="50" height="50" viewBox="0 0 50 50"><rect x="9" y="11" width="32" height="30" rx="4" fill="none" stroke="#5E1F35" stroke-width="1.4"/><line x1="14" x2="36" y1="20" y2="20" stroke="#5E1F35" stroke-width="1.2" opacity=".55"/>';
+  if (on) s += '<rect x="16" y="15" width="18" height="12" rx="2" fill="#1E1B1C"/><rect x="16" y="15" width="18" height="1.4" fill="#C9A86A"/><g fill="none" stroke="#C9A86A" stroke-width=".9" stroke-linecap="round"><path d="M23 23a2.4 2.4 0 0 1 4 0"/><path d="M21.4 21.6a4.6 4.6 0 0 1 7.2 0"/></g>';
+  return s + '</svg>';
 }
 function swatchStyle(colourHex, tex){
   var t = TEXTURES[tex];
@@ -489,11 +705,18 @@ function renderStep(){
     if (state.mono !== 'none') html += '<div class="field"><label for="initials">Initials</label><input id="initials" maxlength="3" autocomplete="off" value="' + state.initials + '" aria-describedby="ih"><small id="ih">Up to three letters. Our QR monogram is the default.</small></div>';
   } else if (s.k === 'lining'){
     html += '<div class="opts four">' + LININGS.map(function(o){ return optionButton('lining', o, '<div class="swatch" style="background:' + o.hex + '"></div><div class="t">' + o.t + '</div>', 'col'); }).join('') + '</div>';
+  } else if (s.k === 'tracker'){
+    html += '<div class="opts">' + TRACKERS.map(function(o){ return optionButton('tracker', o, '<span class="icon">' + trackerIcon(o.id === '1') + '</span><span><div class="t">' + o.t + '</div><div class="d">' + o.d + '</div></span>'); }).join('') + '</div>';
+    html += '<div class="how">'
+      + '<div><b>1</b><span>The card is thinner than the leather around it. It slips into the slot on the back, with just its top edge showing.</span></div>'
+      + '<div><b>2</b><span>Lost your pack? Open the <strong>Find</strong> tab in the Quiet Ritual app to see where it was last with you.</span></div>'
+      + '<div><b>3</b><span>Nothing on the outside says what is inside. Your location stays private to you.</span></div></div>';
   } else {
-    var rows = [['Fit', find(FITS, state.fit).t, 0], ['Leather', find(LEATHERS, state.leather).t, 1], ['Colour', col.t, 2], ['Hardware', find(METALS, state.metal).t, 3],
-      ['Monogram', state.mono === 'none' || !state.initials ? 'None' : find(MONOS, state.mono).t + ' · ' + state.initials, 4], ['Lining', find(LININGS, state.lining).t, 5]];
-    html += '<div class="summary">' + rows.map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '<button data-goto="' + r[2] + '">Change</button></b></div>'; }).join('') + '</div>';
-    html += '<p class="note">Every sleeve has a hidden slot on the back for the slim tracker card, so the app can always find your pack.</p>';
+    var rows = [['Fit', find(FITS, state.fit).t, 'fit'], ['Leather', find(LEATHERS, state.leather).t, 'leather'], ['Colour', col.t, 'colour'], ['Hardware', find(METALS, state.metal).t, 'metal'],
+      ['Monogram', state.mono === 'none' || !state.initials ? 'None' : find(MONOS, state.mono).t + ' · ' + state.initials, 'mono'], ['Lining', find(LININGS, state.lining).t, 'lining'],
+      ['Tracker', state.tracker === '1' ? 'Tracker card' : 'Sleeve only', 'tracker']];
+    html += '<div class="summary">' + rows.map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '<button data-goto="' + stepIndex(r[2]) + '">Change</button></b></div>'; }).join('') + '</div>';
+    html += '<p class="note">' + (state.tracker === '1' ? 'Your tracker card sits in the hidden slot on the back, so the Find tab in the app can always locate your pack.' : 'Every sleeve keeps its hidden slot on the back, ready for a tracker card whenever you want one.') + '</p>';
     html += '<div class="nav" style="margin-top:18px"><button class="btn primary" id="share">Copy link to my design</button></div><div class="toast" id="toast"></div>';
     html += '<p class="note">Quiet Ritual is in development. This is a design preview; colours on screen are a guide.</p>';
   }
@@ -523,8 +746,9 @@ function renderStep(){
 }
 
 function changed(k){
+  if (k === 'tracker'){ saveHash(); showTracker(true); renderStep(); return; }
   build(); saveHash();
-  // Show the part that changed: the lining is only visible when open, the back for the tracker slot.
+  // Show the part that changed: the lining is only visible when open.
   if (k === 'lining' && !view.open){ view.open = true; view.x = -24; applyView(); }
   if ((k === 'mono' || k === 'colour' || k === 'leather' || k === 'metal') && view.open){ view.open = false; applyView(); }
   renderStep();
@@ -532,13 +756,19 @@ function changed(k){
 function updateCaption(){
   var c = find(COLOURS, state.colour), l = find(LEATHERS, state.leather);
   document.getElementById('name').textContent = 'The ' + c.t + ' ' + l.t;
-  document.getElementById('spec').textContent = find(FITS, state.fit).t + ' fit · ' + find(METALS, state.metal).t + ' hardware · ' + find(LININGS, state.lining).t + ' lining';
+  document.getElementById('spec').textContent = find(FITS, state.fit).t + ' fit · ' + find(METALS, state.metal).t + ' hardware · ' + find(LININGS, state.lining).t + ' lining' + (state.tracker === '1' ? ' · Tracker card' : '');
+  var onTracker = STEPS[cur].k === 'tracker';
+  document.getElementById('tag').classList.toggle('on', onTracker);
+  document.getElementById('hint').style.visibility = onTracker ? 'hidden' : '';
+  document.getElementById('tagtext').textContent = state.tracker === '1' ? 'Tracker card · in the hidden slot' : 'Hidden slot · ready for a card';
 }
 function go(i){
   cur = Math.max(0, Math.min(STEPS.length - 1, i));
-  if (STEPS[cur].k === 'lining' && !view.open){ view.open = true; view.x = -24; applyView(); }
-  else if (STEPS[cur].k !== 'lining' && STEPS[cur].k !== 'review' && view.open){ view.open = false; applyView(); }
-  if (STEPS[cur].k === 'review') spin();
+  var k = STEPS[cur].k;
+  if (k === 'tracker') showTracker(true);
+  else if (k === 'lining' && !view.open){ view.open = true; view.x = -24; applyView(); }
+  else if (k !== 'lining' && k !== 'review' && view.open){ view.open = false; applyView(); }
+  if (k === 'review') spin();
   renderStep();
   if (window.innerWidth < 980) document.getElementById('stage').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
 }
