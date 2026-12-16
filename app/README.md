@@ -1,6 +1,6 @@
 # Quiet Ritual phone app
 
-Built with React Native and Expo. So far it has one screen: Today.
+Built with React Native and Expo. So far it has one screen: Today, with the pill pack and daily reminders.
 
 ## See it on your phone
 
@@ -14,9 +14,23 @@ Expo Go must support the Expo version in `package.json`. If it says the project 
 ## Where things are
 
 - `src/theme.js`: brand colors and fonts
-- `src/pack.mjs`: the 28-day pack rules
-- `src/components/Pill.js`: one pill and its pop animation
-- `src/screens/TodayScreen.js`: the Today screen
-- `tests/`: checks for the pack rules, run with `npm test`
+- `src/screens/TodayScreen.js`: the Today tab. Shows one view per birth control method the user has chosen.
+- `src/methods/`: one folder per method. `catalog.mjs` lists them all; `index.js` connects each to its Today view.
+  - `pill/pack.mjs`: the 28-day pack rules, tied to real dates
+  - `pill/PillToday.js`: the pill pack view
+  - `pill/Pill.js`: one pill and its pop animation
+- `src/lib/dates.mjs`: calendar-date helpers every method can share
+- `src/reminders/`: daily reminders (rules in `schedule.mjs`, phone notifications in `notifications.js`, the settings card in `ReminderCard.js`)
+- `tests/`: checks for the rules, run with `npm test`
 
-Pack progress is saved only on the phone.
+## Adding another method (patch, ring, shot...)
+
+1. Make a folder in `src/methods/`, for example `ring/`, with its rules file and a `RingToday.js` view.
+2. Add one line for it in `TODAY_VIEWS` in `src/methods/index.js`.
+3. For a reminder, call `useReminder` with its own group name (for example `'ring'`) and show a `ReminderCard`.
+
+## Reminders
+
+Reminders are booked on the phone for the next 28 days and refreshed every time the app opens. A day's reminder is skipped once that day's pill is marked as taken. The wording never mentions pills. They do not work in the web preview, only on a phone.
+
+Pack progress and reminder settings are saved only on the phone.

@@ -7,6 +7,11 @@ Quiet Ritual is a luxury, discreet birth control sleeve. It hides the pill pack 
 - `index.html`: the clickable mockup. Keep it at the root so GitHub Pages can publish it.
 - `docs/`: the concept brief and the sleeve spec sheet (Word files).
 - `app/`: the real phone app, React Native with Expo. Colors and fonts live in `app/src/theme.js`.
+  - `app/src/screens/TodayScreen.js` is a shell: header, then one Today view per method the user chose (saved under `quiet-ritual/methods`, default pill).
+  - `app/src/methods/`: one folder per method. `catalog.mjs` lists every method; `index.js` maps each to its Today view. Methods without a view show a "coming soon" card. Add a method by adding a folder and one line in `index.js`.
+  - `app/src/lib/dates.mjs`: shared calendar-date helpers ('YYYY-MM-DD', phone's local time zone).
+  - `app/src/reminders/`: reusable daily-reminder rules, phone notifications, hook and settings card. Each method uses its own reminder group.
+  - Pure rules live in `.mjs` files with tests in `app/tests/` (`npm test`).
 
 Tagline: "Disguised to everyone but you." Hero line: "Nobody sees it. You never lose it."
 
@@ -57,14 +62,19 @@ The sleeve is the hero product, sold to pill users. The app is open to anyone ma
 - Phase 3: Apple Health and Health Connect integration for wearables, the Learn tab, optional cycle and side-effect logging, and a premium tier. Direct Oura integration comes after that.
 
 ## Phone app status
-- Built: the pill Today screen, matching the mockup. Tapping the glowing pill or the button pops it and moves to the next day.
-- Added beyond the mockup: "Undo" for accidental taps, and "Start a new pack" after day 28.
-- Pack progress is saved on the phone only.
-- Known gap: the app counts taps, not calendar dates, so it can't tell when a day was missed. Solve this before anyone relies on it.
-- Not built yet: reminders, onboarding, and the other tabs.
+- Built: the pill Today view, matching the mockup, tied to real calendar dates. The pack saves its start date and which days were taken, so it knows today's pack day and moves on at midnight.
+- Missed days: an earlier active pill that was never marked keeps its pill with a soft dashed oxblood ring, plus a calm note pointing to the pill leaflet or a pharmacist (no dosing advice). Untapped reminder-week days are never flagged.
+- Any past or today's pill can be tapped to mark or unmark it. "Undo last change" reverts the last change.
+- "Change" sets when pill 1 was taken (27 days back to 7 ahead); days before today count as taken.
+- After day 28, "Start next pack" starts today, or asks to confirm the start date if the next pack was due earlier.
+- Daily pill reminder (off by default): user picks a time in 15-minute steps. Booked on the phone for the next 28 days, refreshed on every app open, skipped for days already marked taken, continues into the next pack. Wording is discreet: "Your daily ritual / A gentle reminder for today." Not available in the web preview.
+- Packs saved by the first app version (a tap count) are converted automatically.
+- Everything is saved on the phone only.
+- Known limits: reminders stop if the app isn't opened for 28 days; Android may deliver them a few minutes late; reminders haven't been tested on a real phone yet.
+- Not built yet: onboarding (method picker), the other method views, and the other tabs.
 
 ## Next steps
-1. Publish the mockup with GitHub Pages.
-2. Tie the Today screen to real dates, then add daily reminders and onboarding.
+1. Publish the mockup with GitHub Pages (README has the clicks; live link https://carsynlong.github.io/quiet-ritual-app/).
+2. Test reminders on a real phone, then build onboarding (method picker writing `quiet-ritual/methods`).
 3. Have a clinician review the missed-pill guidance before it ships in the app.
 4. Keep improving the mockup with more screens.

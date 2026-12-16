@@ -4,8 +4,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Pill from './Pill';
 import {
   PACK_DAYS, canToggle, changeStart, dateOfDay, fromTapCount, isFinished, isTaken, missedDays, newPack,
-  nextPackStart, packDay, parseSaved, pillStatus, pillType, startIsAllowed, takenToday, toggleTaken,
+  nextPackStart, packDay, parseSaved, pillReminderSkip, pillStatus, pillType, startIsAllowed, takenToday, toggleTaken,
 } from './pack.mjs';
+import ReminderCard from '../../reminders/ReminderCard';
+import useReminder from '../../reminders/useReminder';
+import { PILL_MESSAGE } from '../../reminders/schedule.mjs';
 import { addDays, formatDay } from '../../lib/dates.mjs';
 import useToday from '../../lib/useToday';
 import { colors, fonts } from '../../theme';
@@ -39,6 +42,7 @@ export default function PillToday({ width }) {
   const [editingStart, setEditingStart] = useState(null); // a draft start date while changing it
   const [reduceMotion, setReduceMotion] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
+  const reminder = useReminder({ group: 'pill', today, skip: pack && pillReminderSkip(pack), message: PILL_MESSAGE });
 
   // Stored on this phone only. Nothing is sent anywhere.
   const save = (next) =>
@@ -212,6 +216,10 @@ export default function PillToday({ width }) {
       {saveFailed && (
         <Text style={styles.warning}>Your pack could not be saved on this phone. Please check it next time you open the app.</Text>
       )}
+
+      <View style={styles.reminder}>
+        <ReminderCard {...reminder} today={today} />
+      </View>
     </View>
   );
 }
@@ -265,5 +273,6 @@ const styles = StyleSheet.create({
   dot: { width: 10, height: 10, borderRadius: 5, borderWidth: 1 },
   legendText: { fontFamily: fonts.sans, fontSize: 13, color: colors.mutedText },
   undo: { minHeight: 44, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 20, marginTop: 6 },
+  reminder: { marginTop: 20 },
   warning: { fontFamily: fonts.sans, fontSize: 14, color: colors.oxblood, textAlign: 'center', marginTop: 8 },
 });

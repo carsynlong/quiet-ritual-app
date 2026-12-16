@@ -92,3 +92,10 @@ export function fromTapCount(value, today) {
   if (!Number.isInteger(n) || n < 0 || n > PACK_DAYS) return null;
   return { start: addDays(today, -n), taken: Array.from({ length: n }, (_, i) => i + 1) };
 }
+
+// For reminders: skip days whose pill is already taken, and days before the pack starts.
+// Days after day 28 still get a reminder, because the next pack follows straight on.
+export const pillReminderSkip = (pack) => (day) => {
+  const d = packDay(pack, day);
+  return d < 1 || (d <= PACK_DAYS && isTaken(pack, d));
+};

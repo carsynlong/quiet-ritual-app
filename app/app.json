@@ -21,7 +21,13 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#5E1F35"
+        }
+      ]
     ],
     "backgroundColor": "#F4ECDD"
   }
