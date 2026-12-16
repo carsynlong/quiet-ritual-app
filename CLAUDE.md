@@ -7,8 +7,11 @@ Quiet Ritual is a luxury, discreet birth control sleeve. It hides the pill pack 
 - `index.html`: the public brand page (live at https://carsynlong.github.io/quiet-ritual-app/ from `main`). An oxblood hero with a CSS-drawn sleeve, then the sleeve, the app (with the clickable phone mockup), every method, privacy, and footer sections. Page styles use a `qr-` prefix so they never clash with the phone mockup's own styles. Keep it at the root so GitHub Pages can publish it.
 - `sleeve.html`: "Design your sleeve", a step-by-step product configurator with a 3D view you can drag, open and spin 360°. Steps: pack fit (Classic, Slim, Extended, round Compact), leather (fluted, smooth, quilted, croc-embossed, pebbled, cross-grain, woven), colour (8 colourways), hardware metal, monogram (foil, deboss or none, up to 3 initials), lining, then a review. The design is saved in the link (URL hash), so it can be shared. Linked from the brand page's menu, hero and sleeve section. Drawn entirely in CSS, no images.
 - `docs/`: the concept brief and the sleeve spec sheet (Word files), plus `pill-pack-formats.md`: research on pill pack regimens, shapes and sizes, and the four sleeve fits (sizes approximate until real packs are measured).
-- `app/`: the real phone app, React Native with Expo. Colors and fonts live in `app/src/theme.js`.
-  - `app/src/screens/TodayScreen.js` is a shell: header, then one Today view per method the user chose (saved under `quiet-ritual/methods`, default pill).
+- `app/`: the real phone app, React Native with Expo. Colors, fonts, shadows and radii live in `app/src/theme.js`; shared premium building blocks (Card, Button, Chip, Eyebrow, Heading, Section, Stat, Ornament) in `app/src/ui/`. Drawing uses `react-native-svg` and `expo-linear-gradient`.
+  - `app/src/screens/AppShell.js`: the frame. Oxblood header with the QR monogram and wordmark, then three tabs: Today, Cycle, Me. The daily log sheet opens over any tab.
+  - `app/src/screens/TodayScreen.js`: one Today view per method the user chose (saved under `quiet-ritual/methods`, default pill), then the cycle at a glance.
+  - `app/src/screens/MeScreen.js`: your sleeve, cycle starting point (typical cycle and period length), privacy (private categories switch, delete cycle data).
+  - `app/src/cycle/`: period and cycle tracking. `cycle.mjs` holds the rules (tested); `CycleContext.js` keeps the log on the phone and books the cycle reminders; `CycleScreen`, `CycleDial`, `CycleCalendar`, `LogSheet`, `CycleToday` are the views.
   - `app/src/methods/`: one folder per method. `catalog.mjs` lists every method; `index.js` maps each to its Today view. Methods without a view show a "coming soon" card. Add a method by adding a folder and one line in `index.js`.
   - `app/src/lib/dates.mjs`: shared calendar-date helpers ('YYYY-MM-DD', phone's local time zone).
   - `app/src/reminders/`: reusable daily-reminder rules, phone notifications, hook and settings card. Each method uses its own reminder group.
@@ -72,7 +75,17 @@ The sleeve is the hero product, sold to pill users. The app is open to anyone ma
 - Packs saved by the first app version (a tap count) are converted automatically.
 - Everything is saved on the phone only.
 - Known limits: reminders stop if the app isn't opened for 28 days; Android may deliver them a few minutes late; reminders haven't been tested on a real phone yet.
-- Not built yet: onboarding (method picker), the other method views, and the other tabs.
+- Pill pack look: glossy domed tablets under clear blisters on a champagne foil card, weekday labels from the pack's start day, perforations between weeks, torn foil once taken, today's pill with a gold halo.
+- Cycle tracking (Cycle tab, plus a card on Today):
+  - Daily log for any day up to today: flow (spotting, light, medium, heavy), products used, body symptoms, mood, energy, sleep, discharge, a private note. Sex drive and intimacy appear only after the user turns them on in Me.
+  - "Period started" one tap. Periods are runs of bleeding days (one quiet day doesn't split a run; spotting alone isn't a period).
+  - Cycle dial (current cycle as a ring, today as a gold bead, next period as a dashed arc), month calendar (flow tones, estimated days dashed, spotting and logged-day dots), insights (average cycle and period, range, recent cycles bars), patterns (what is logged before and during most periods), a calm general note if cycles often fall outside 21–35 days or vary a lot.
+  - Estimates use the last six usable cycles (15–60 days), or the typical lengths set in Me until there's history. No fertile-window or ovulation predictions, ever.
+  - Reminders: a discreet heads-up two days before the estimate, and an optional daily check-in (skipped on logged days). Both off by default; wording never mentions periods.
+  - "Share summary": a plain-text report for a clinician, shared only when the user chooses.
+  - Pill users see a note that a reminder-week bleed is a withdrawal bleed.
+  - Saved under `quiet-ritual/cycle-log` and `quiet-ritual/cycle-settings`, on the phone only. "Delete cycle data" in Me removes both and keeps the pill pack.
+- Not built yet: onboarding (method picker), the other method views, and the Find and Learn tabs.
 
 ## Next steps
 1. GitHub Pages is on and publishes `main` (live link https://carsynlong.github.io/quiet-ritual-app/; configurator at `/sleeve.html`). Changes appear on the live site once they are merged into `main`.

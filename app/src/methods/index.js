@@ -15,4 +15,4 @@ const TODAY_VIEWS = {
 export const METHODS = Object.fromEntries(
   METHOD_LIST.map((m) => [m.id, { ...m, TodayView: TODAY_VIEWS[m.id] ?? null }]),
 );
-export { DEFAULT_METHODS, parseMethods } from './catalog.mjs';
+export { DEFAULT_METHODS, METHODS_KEY, parseMethods } from './catalog.mjs';

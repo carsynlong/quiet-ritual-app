@@ -10,6 +10,9 @@ export const METHOD_LIST = [
   { id: 'barrier', name: 'Condoms & non-hormonal' },
 ];
 
+// Where the user's chosen methods are saved. Onboarding will write this.
+export const METHODS_KEY = 'quiet-ritual/methods';
+
 // Until onboarding is built, everyone starts with the pill.
 export const DEFAULT_METHODS = ['pill'];
 
