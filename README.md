@@ -12,8 +12,16 @@ An interactive concept mockup of the Quiet Ritual companion app: a luxe, discree
 - **Me** — your sleeve, discreet mode, Face ID lock, on-device data.
 
 ## View it
-Open `index.html` in any browser, or publish with GitHub Pages:
-Settings → Pages → Deploy from branch → `main` / root.
+Open `index.html` in any browser, or see it live at
+**https://carsynlong.github.io/quiet-ritual-app/** once GitHub Pages is on.
+
+### Turn on GitHub Pages (one time, free for public repos)
+1. Open https://github.com/carsynlong/quiet-ritual-app/settings/pages
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Under **Branch**, pick **main**, leave the folder as **/ (root)**, and click **Save**.
+4. Wait 1–2 minutes, then refresh the page. A box at the top shows "Your site is live at …".
+
+Every change merged into `main` republishes the site automatically.
 
 ## Brand
 Oxblood `#5E1F35` · Champagne gold `#C9A86A` · Rose nude `#DCB7B0` · Ivory `#F4ECDD` · Ink `#1E1B1C`
