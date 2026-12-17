@@ -9,9 +9,13 @@ import {
 import ReminderCard from '../../reminders/ReminderCard';
 import useReminder from '../../reminders/useReminder';
 import { PILL_MESSAGE } from '../../reminders/schedule.mjs';
-import { addDays, formatDay } from '../../lib/dates.mjs';
+import { addDays, formatDay, weekday } from '../../lib/dates.mjs';
 import useToday from '../../lib/useToday';
-import { colors, fonts } from '../../theme';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Body, Button, Card, Eyebrow } from '../../ui';
+import { colors, fonts, shadow } from '../../theme';
+
+const FOIL_PAD = 12;
 
 export const PACK_KEY = 'quiet-ritual/pill-pack';
 const OLD_COUNT_KEY = 'quiet-ritual/pack-taken'; // first version saved only a tap count
@@ -19,8 +23,8 @@ const OLD_COUNT_KEY = 'quiet-ritual/pack-taken'; // first version saved only a t
 const WEEKS = [0, 1, 2, 3].map((w) => Array.from({ length: 7 }, (_, d) => w * 7 + d + 1));
 const LEGEND = [
   ['active', colors.active, colors.activeEdge],
-  ['reminder', colors.reminder, colors.line],
-  ['taken', colors.empty, colors.empty],
+  ['reminder', colors.reminder, '#D9CDB8'],
+  ['taken', '#CDBDA1', '#B9A68A'],
   ['not marked', 'transparent', colors.oxblood, 'dashed'],
 ];
 const STATUS_WORDS = { taken: 'taken', today: 'today, not taken yet', missed: 'not marked as taken', passed: 'not marked', upcoming: 'coming up' };
@@ -82,7 +86,7 @@ export default function PillToday({ width }) {
   const inPack = !notStarted && !finished;
   const doneToday = inPack && takenToday(pack, today);
   const missed = missedDays(pack, today);
-  const pillSize = (width - 26) / 7;
+  const pillSize = (width - 2 * (FOIL_PAD + 6) - 2) / 7;
   const take = () => setPopping(true);
 
   let eyebrow = formatDay(today);
@@ -103,123 +107,146 @@ export default function PillToday({ width }) {
     setEditingStart(null);
   };
 
-  return (
-    <View>
-      <View style={styles.card} accessibilityLiveRegion="polite">
-        <Text style={styles.eyebrow}>{eyebrow}</Text>
-        <Text style={styles.title} accessibilityRole="header">{title}</Text>
-        <Text style={styles.status}>{status}</Text>
-      </View>
+  const progress = inPack ? Math.min(pack.taken.length, PACK_DAYS) / PACK_DAYS : finished ? 1 : 0;
 
-      {inPack && !doneToday && (
-        <Pressable style={({ pressed }) => [styles.button, pressed && styles.pressed]} accessibilityRole="button" onPress={take}>
-          <Text style={styles.buttonText}>Take today's pill</Text>
-        </Pressable>
-      )}
-      {finished && !editingStart && (
-        <Pressable
-          style={({ pressed }) => [styles.button, pressed && styles.pressed]}
-          accessibilityRole="button"
-          onPress={() => {
-            // Due today: just begin. Due earlier: ask when pill 1 was taken, suggesting the scheduled day.
-            const next = nextPackStart(pack, today);
-            if (next === today) update(newPack(today));
-            else setEditingStart(next);
-          }}
-        >
-          <Text style={styles.buttonText}>Start next pack</Text>
-        </Pressable>
-      )}
+  return (
+    <View style={{ gap: 18 }}>
+      <View style={[styles.hero, shadow.lift]} accessibilityLiveRegion="polite">
+        <LinearGradient colors={[colors.oxbloodSoft, colors.oxblood, colors.oxbloodDeep]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+        <View style={styles.heroInner}>
+          <View style={styles.heroTop}>
+            <Eyebrow light>{eyebrow}</Eyebrow>
+            <Text style={styles.heroCount}>{`${pack.taken.length} / ${PACK_DAYS}`}</Text>
+          </View>
+          <Text style={styles.title} accessibilityRole="header">{title}</Text>
+          <Text style={styles.status}>{status}</Text>
+          <View style={styles.track}>
+            <View style={[styles.trackFill, { width: `${progress * 100}%` }]} />
+          </View>
+          {inPack && !doneToday && (
+            <Pressable onPress={take} accessibilityRole="button" style={({ pressed }) => [styles.heroButton, pressed && { opacity: 0.85 }]}>
+              <Text style={styles.heroButtonText}>Take today's pill</Text>
+            </Pressable>
+          )}
+          {finished && !editingStart && (
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.heroButton, pressed && { opacity: 0.85 }]}
+              onPress={() => {
+                // Due today: just begin. Due earlier: ask when pill 1 was taken, suggesting the scheduled day.
+                const next = nextPackStart(pack, today);
+                if (next === today) update(newPack(today));
+                else setEditingStart(next);
+              }}
+            >
+              <Text style={styles.heroButtonText}>Start next pack</Text>
+            </Pressable>
+          )}
+        </View>
+      </View>
 
       {missed.length > 0 && (
-        <View style={[styles.card, styles.note]}>
+        <Card style={styles.note}>
           <Text style={styles.noteTitle}>{missedTitle(missed)}</Text>
-          <Text style={styles.noteText}>
+          <Body style={styles.small}>
             Took it? Tap the pill to mark it. If a pill was missed, your pill's leaflet or a pharmacist can tell you what to do next.
-          </Text>
-        </View>
+          </Body>
+        </Card>
       )}
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Your pack</Text>
-        {!editingStart && (
-          <Pressable accessibilityRole="button" accessibilityLabel={`Started ${formatDay(pack.start)}. Change start date`} onPress={() => setEditingStart(pack.start)} hitSlop={10}>
-            <Text style={styles.count}>
-              {`${notStarted ? 'Starts' : 'Started'} ${formatDay(pack.start)} · `}
-              <Text style={styles.link}>Change</Text>
-            </Text>
-          </Pressable>
-        )}
-      </View>
-
       {editingStart && (
-        <View style={[styles.card, styles.editor]}>
+        <Card style={{ gap: 12 }}>
           <Text style={styles.noteTitle}>When did you take pill 1?</Text>
           <View style={styles.stepper}>
             <StepButton label="‹" a11y="One day earlier" enabled={draftOk(-1)} onPress={() => setEditingStart(addDays(editingStart, -1))} />
             <Text style={styles.stepperDate} accessibilityLiveRegion="polite">{formatDay(editingStart)}</Text>
             <StepButton label="›" a11y="One day later" enabled={draftOk(1)} onPress={() => setEditingStart(addDays(editingStart, 1))} />
           </View>
-          <Text style={styles.noteText}>Days before today will show as taken. Tap any you missed.</Text>
+          <Body style={styles.small}>Days before today will show as taken. Tap any you missed.</Body>
           <View style={styles.editorActions}>
-            <Pressable accessibilityRole="button" onPress={() => setEditingStart(null)} style={styles.textButton}>
-              <Text style={styles.link}>Cancel</Text>
+            <Button kind="text" label="Cancel" onPress={() => setEditingStart(null)} />
+            <Button label="Save" onPress={finishEditing} style={{ minHeight: 46 }} />
+          </View>
+        </Card>
+      )}
+
+      <View>
+        <View style={styles.packHead}>
+          <Eyebrow>Your pack</Eyebrow>
+          {!editingStart && (
+            <Pressable accessibilityRole="button" accessibilityLabel={`Started ${formatDay(pack.start)}. Change start date`} onPress={() => setEditingStart(pack.start)} hitSlop={10}>
+              <Text style={styles.count}>
+                {`${notStarted ? 'Starts' : 'Started'} ${formatDay(pack.start)} · `}
+                <Text style={styles.link}>Change</Text>
+              </Text>
             </Pressable>
-            <Pressable accessibilityRole="button" onPress={finishEditing} style={[styles.button, styles.smallButton]}>
-              <Text style={styles.buttonText}>Save</Text>
-            </Pressable>
+          )}
+        </View>
+
+        <View style={[styles.foil, shadow.card]}>
+          <LinearGradient
+            colors={['#F7F0E3', '#E7DAC3', '#F8F2E7', '#DFD0B5', '#F3EBDD']}
+            locations={[0, 0.3, 0.55, 0.8, 1]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={StyleSheet.absoluteFill}
+          />
+          <View style={styles.foilInner}>
+            <View style={styles.foilHeader}>
+              <Text style={styles.foilMono}>QR</Text>
+              <Text style={styles.foilBrand}>Quiet Ritual · 28</Text>
+            </View>
+            <View style={styles.row}>
+              {WEEKS[0].map((day) => (
+                <Text key={day} style={[styles.weekday, { width: pillSize }]}>{weekday(dateOfDay(pack, day)).toUpperCase()}</Text>
+              ))}
+            </View>
+            {WEEKS.map((days, w) => (
+              <View key={days[0]}>
+                {w > 0 && <View style={styles.perforation} />}
+                <View style={styles.row}>
+                  {days.map((day) => {
+                    const state = pillStatus(pack, day, today);
+                    const tappable = !popping && canToggle(pack, day, today);
+                    const isTodayPill = state === 'today';
+                    const kind = pillType(day) === 'active' ? 'active pill' : 'reminder pill';
+                    const action = isTaken(pack, day) ? 'Tap to mark as not taken' : 'Tap to mark as taken';
+                    return (
+                      <Pill
+                        key={day}
+                        type={pillType(day)}
+                        status={state}
+                        size={pillSize}
+                        label={`Day ${day}, ${formatDay(dateOfDay(pack, day))}, ${kind}, ${STATUS_WORDS[state]}${tappable ? `. ${action}` : ''}`}
+                        reduceMotion={reduceMotion}
+                        popping={popping && isTodayPill}
+                        onPress={tappable ? (isTodayPill ? take : () => update(toggleTaken(pack, day, today))) : undefined}
+                        onPopped={() => update(toggleTaken(pack, day, today))}
+                      />
+                    );
+                  })}
+                </View>
+              </View>
+            ))}
           </View>
         </View>
-      )}
 
-      <View style={[styles.card, styles.pack]}>
-        {WEEKS.map((days) => (
-          <View key={days[0]} style={styles.row}>
-            {days.map((day) => {
-              const state = pillStatus(pack, day, today);
-              const tappable = !popping && canToggle(pack, day, today);
-              const isTodayPill = state === 'today';
-              const kind = pillType(day) === 'active' ? 'active pill' : 'reminder pill';
-              const action = isTaken(pack, day) ? 'Tap to mark as not taken' : 'Tap to mark as taken';
-              return (
-                <Pill
-                  key={day}
-                  type={pillType(day)}
-                  status={state}
-                  size={pillSize}
-                  label={`Day ${day}, ${formatDay(dateOfDay(pack, day))}, ${kind}, ${STATUS_WORDS[state]}${tappable ? `. ${action}` : ''}`}
-                  reduceMotion={reduceMotion}
-                  popping={popping && isTodayPill}
-                  onPress={tappable ? (isTodayPill ? take : () => update(toggleTaken(pack, day, today))) : undefined}
-                  onPopped={() => update(toggleTaken(pack, day, today))}
-                />
-              );
-            })}
-          </View>
-        ))}
+        <View style={styles.legend}>
+          {LEGEND.map(([label, backgroundColor, borderColor, borderStyle = 'solid']) => (
+            <View key={label} style={styles.legendItem}>
+              <View style={[styles.dot, { backgroundColor, borderColor, borderStyle }]} />
+              <Text style={styles.legendText}>{label}</Text>
+            </View>
+          ))}
+        </View>
+
+        {previous && !popping && (
+          <Button kind="text" label="Undo last change" style={{ alignSelf: 'center', marginTop: 4 }} onPress={() => { setPack(previous); save(previous); setPrevious(null); }} />
+        )}
+        {saveFailed && <Text style={styles.warning}>Your pack could not be saved on this phone. Please check it next time you open the app.</Text>}
       </View>
 
-      <View style={styles.legend}>
-        {LEGEND.map(([label, backgroundColor, borderColor, borderStyle = 'solid']) => (
-          <View key={label} style={styles.legendItem}>
-            <View style={[styles.dot, { backgroundColor, borderColor, borderStyle }]} />
-            <Text style={styles.legendText}>{label}</Text>
-          </View>
-        ))}
-      </View>
-
-      {previous && !popping && (
-        <Pressable style={styles.undo} accessibilityRole="button" onPress={() => { setPack(previous); save(previous); setPrevious(null); }}>
-          <Text style={styles.link}>Undo last change</Text>
-        </Pressable>
-      )}
-      {saveFailed && (
-        <Text style={styles.warning}>Your pack could not be saved on this phone. Please check it next time you open the app.</Text>
-      )}
-
-      <View style={styles.reminder}>
-        <ReminderCard {...reminder} today={today} />
-      </View>
+      <ReminderCard {...reminder} today={today} />
     </View>
   );
 }
@@ -240,39 +267,42 @@ function StepButton({ label, a11y, enabled, onPress }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, borderRadius: 16, padding: 16 },
-  eyebrow: { fontFamily: fonts.sans, fontSize: 13, letterSpacing: 0.6, color: colors.goldText, textTransform: 'uppercase' },
-  title: { fontFamily: fonts.serif, fontSize: 38, lineHeight: 44, color: colors.oxblood, fontVariant: ['lining-nums'] },
-  status: { fontFamily: fonts.sans, fontSize: 15, color: colors.mutedText },
-  button: {
-    minHeight: 50, marginTop: 12, borderRadius: 13, backgroundColor: colors.oxblood,
-    alignItems: 'center', justifyContent: 'center',
+  hero: { borderRadius: 28, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(230,207,156,0.35)' },
+  heroInner: { padding: 22, gap: 4 },
+  heroTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  heroCount: { fontFamily: fonts.sans, fontSize: 13, color: colors.goldLight, fontVariant: ['tabular-nums'] },
+  title: { fontFamily: fonts.serif, fontSize: 48, lineHeight: 54, color: colors.ivory, marginTop: 6, fontVariant: ['lining-nums'] },
+  status: { fontFamily: fonts.sansLight, fontSize: 16, color: colors.headerText },
+  track: { height: 2, backgroundColor: 'rgba(244,236,221,0.18)', borderRadius: 1, marginTop: 16, overflow: 'hidden' },
+  trackFill: { height: 2, backgroundColor: colors.gold },
+  heroButton: {
+    marginTop: 18, minHeight: 52, borderRadius: 999, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: colors.goldLight,
   },
-  smallButton: { marginTop: 0, minHeight: 44, paddingHorizontal: 26 },
-  pressed: { opacity: 0.85 },
-  buttonText: { fontFamily: fonts.sansMedium, fontSize: 16, color: colors.ivory },
-  note: { marginTop: 12, borderColor: colors.rose, gap: 4 },
+  heroButtonText: { fontFamily: fonts.sansMedium, fontSize: 13, letterSpacing: 2.2, textTransform: 'uppercase', color: colors.oxbloodDeep },
+  note: { borderColor: colors.rose, gap: 6 },
   noteTitle: { fontFamily: fonts.sansMedium, fontSize: 15, color: colors.oxblood },
-  noteText: { fontFamily: fonts.sans, fontSize: 14, lineHeight: 20, color: colors.mutedText },
-  section: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 22, marginBottom: 10, marginHorizontal: 2 },
-  sectionTitle: { fontFamily: fonts.sansMedium, fontSize: 15, color: colors.oxblood },
-  count: { fontFamily: fonts.sans, fontSize: 14, color: colors.goldText },
-  link: { fontFamily: fonts.sans, fontSize: 14, color: colors.goldText, textDecorationLine: 'underline' },
-  editor: { marginBottom: 12, gap: 10 },
+  small: { fontSize: 14, lineHeight: 20 },
+  packHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10, paddingHorizontal: 4 },
+  count: { fontFamily: fonts.sans, fontSize: 13, color: colors.goldText },
+  link: { fontFamily: fonts.sans, fontSize: 13, color: colors.goldText, textDecorationLine: 'underline' },
   stepper: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  stepperDate: { fontFamily: fonts.serif, fontSize: 26, color: colors.oxblood },
-  step: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
+  stepperDate: { fontFamily: fonts.serif, fontSize: 28, color: colors.oxblood },
+  step: { width: 46, height: 46, borderRadius: 23, borderWidth: 1, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
   stepOff: { opacity: 0.3 },
   stepText: { fontFamily: fonts.sansMedium, fontSize: 22, lineHeight: 26, color: colors.oxblood },
-  editorActions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 16 },
-  textButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
-  pack: { padding: 12, gap: 4 },
+  editorActions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 12 },
+  foil: { borderRadius: 22, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(156,122,60,0.45)' },
+  foilInner: { padding: FOIL_PAD, paddingTop: 14, margin: 5, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.7)' },
+  foilHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, paddingHorizontal: 2 },
+  foilMono: { fontFamily: fonts.serifBold, fontSize: 15, letterSpacing: 2, color: colors.goldDeep },
+  foilBrand: { fontFamily: fonts.sansMedium, fontSize: 10, letterSpacing: 2, textTransform: 'uppercase', color: colors.goldDeep },
+  weekday: { fontFamily: fonts.sansMedium, fontSize: 9, letterSpacing: 1.2, color: colors.goldDeep, textAlign: 'center', marginBottom: 2 },
+  perforation: { borderTopWidth: 1, borderStyle: 'dashed', borderColor: 'rgba(156,122,60,0.35)', marginVertical: 3, marginHorizontal: 4 },
   row: { flexDirection: 'row' },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, rowGap: 6, marginTop: 12 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, rowGap: 6, marginTop: 14 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dot: { width: 10, height: 10, borderRadius: 5, borderWidth: 1 },
-  legendText: { fontFamily: fonts.sans, fontSize: 13, color: colors.mutedText },
-  undo: { minHeight: 44, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 20, marginTop: 6 },
-  reminder: { marginTop: 20 },
+  legendText: { fontFamily: fonts.sans, fontSize: 12, letterSpacing: 0.4, color: colors.mutedText },
   warning: { fontFamily: fonts.sans, fontSize: 14, color: colors.oxblood, textAlign: 'center', marginTop: 8 },
 });
